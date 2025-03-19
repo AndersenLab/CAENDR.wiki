@@ -144,7 +144,44 @@ Installing the project software dependencies.
     ```
 
 
+## Install Requirements
 
-# Dependencies
-    - Requirements (make configure)
-- Troubleshooting
+To automatically install system package requirements for development and deployment:
+
+```bash
+make configure
+```
+
+
+## Set the Environment & Log In to Google Cloud
+
+To configure your local environment to use the correct cloud resources, you must set the default project and credentials for the Google Cloud SDK and define the 'ENV' environment variable:
+
+```bash
+gcloud init
+gcloud auth login
+gcloud auth application-default login
+gcloud auth configure-docker
+export ENV={ENV_TO_DEPLOY}
+```
+
+
+# Show Available Resources
+
+## Makefile Help
+
+To list all available MakeFile targets and their descriptions in the current directory:
+
+```bash
+make
+```
+
+or
+
+```bash
+make help
+```
+
+
+# Troubleshooting
+???
