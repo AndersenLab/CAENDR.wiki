@@ -77,43 +77,63 @@ This appears to be a holdover from a (much) earlier stage of the project, and ma
 
 ## Install Dependencies with Homebrew
 
-Make sure to install Homebrew on your machine (instructions above).
+Installing the project software dependencies.
 
-```
-arch -x86_64 brew  update
-arch -x86_64 brew install pyenv OpenSSL readline gettext xz
-```
+1.  Make sure to install Homebrew on your machine (instructions above).
 
-Edit your `~/.bash_profile` and add this to the bottom of the file. If the file `~/.bash_profile` doesn't exist, check if you are using a different shell (eg: zsh, etc); in that case, you might need to edit the file `~/.zshrc` or `~/.zprofile` instead.
+2.  Update Homebrew to the latest version & install the dependencies.
+    ```bash
+    arch -x86_64 brew update
+    arch -x86_64 brew install pyenv OpenSSL readline gettext xz
+    ```
 
-```
-# if using bash, do 
-nano ~/.bash_profile
-# if using zsh then 
-nano ~/.zprofile
+3. Edit your `~/.bash_profile` and add this to the bottom of the file. If the file `~/.bash_profile` doesn't exist, check if you are using a different shell (eg: zsh, etc); in that case, you might need to edit the file `~/.zshrc` or `~/.zprofile` instead.
 
-export PATH=$HOME/.pyenv/bin:$PATH
-eval "$(pyenv init --path)"
-eval "$(pyenv init -)"
+    1. Determine whether to use `.bash_profile`, `.zprofile`, etc.
 
-# if using bash, do 
-source ~/.bash_profile
-# if using zsh then 
-source ~/.zprofile
+    2.  Open your file in the text editor of your choice, e.g.:
+        ```
+        # if using Vim as a file editor on a bash terminal, then do:
+        vim ~/.bash_profile
 
-pyenv install 3.7.12
-pyenv global 3.7.12
-pip install virtualenv
-``` 
+        # if using Nano as a file editor on a zsh terminal, then do:
+        vim ~/.zprofile
 
-Expected Outputs:
-```
-$ python -V
-Python 3.7.12
+        # etc etc
+        ```
 
-$ virtualenv --version
-virtualenv 20.13.0 from /Users/rbv218/.pyenv/versions/3.7.12/lib/python3.7/site-packages/virtualenv/__init__.py
-```
+    3.  Add the following lines to the bottom of the file:
+        ```bash
+        export PATH=$HOME/.pyenv/bin:$PATH
+        eval "$(pyenv init --path)"
+        eval "$(pyenv init -)"
+        ```
+
+    4.  Re-apply your profile.
+        ```bash
+        # if using bash, then do:
+        source ~/.bash_profile
+
+        # if using zsh, then do:
+        source ~/.zprofile
+
+        # etc etc
+        ```
+
+4.  Install PyEnv and VirtualEnv requirements with the correct versions.
+    ```bash
+    pyenv install 3.7.12
+    pyenv global 3.7.12
+    pip install virtualenv
+    ``` 
+    Expected Outputs:
+    ```
+    $ python -V
+    Python 3.7.12
+
+    $ virtualenv --version
+    virtualenv 20.13.0 from /Users/rbv218/.pyenv/versions/3.7.12/lib/python3.7/site-packages/virtualenv/__init__.py
+    ```
 
 
 
