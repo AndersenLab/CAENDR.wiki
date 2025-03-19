@@ -54,9 +54,12 @@ These modules are used to build & run the site tools.
 Note that the Heritability and Nemascan tools are built & run entirely from separate repositories, whereas the Indel Finder tool is defined in this repository.
 
 
-## API / Pipeline Task
+## Background Modules
 
-## Image Thumbnail Generator (`img_thumb_gen`)
+These are miscellaneous modules that run in the background of the site.
 
-## Maintenance (`maintenance`)
-
+| Title | Path | Description | Code | Wiki |
+| ----- | ---- | ----------- | ---- | ---- |
+| API Pipeline Tasks        | `src/modules/api/pipeline-task` | API that handles requests for jobs - scheduling marking as complete, etc. | link | link |
+| Image Thumbnail Generator | `src/modules/img_thumb_gen`     | Automatically generates thumbnail-size images on strain picture file uploads. | link | link |
+| Maintenance               | `src/modules/maintenance`       | Fallback "maintenance" page if site is down (?) | link | link |
