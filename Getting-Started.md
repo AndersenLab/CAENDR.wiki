@@ -34,7 +34,7 @@ A list of applications used for development, along with download & app-specific 
 
 # MacOS / Linux Requirements
 
-## Homebrew
+## Install Homebrew
 
 1.  Install Homebrew using cURL on the command line:
     ```bash
@@ -52,6 +52,14 @@ A list of applications used for development, along with download & app-specific 
     ```bash
     export PATH=$HOME/homebrew/bin:$PATH
     ```
+
+## Install Make
+
+Setup requires `make` which can be installed with:
+
+```bash
+sudo apt-get update && sudo apt-get install build-essential
+```
 
 
 # Configuration
@@ -138,7 +146,5 @@ Installing the project software dependencies.
 
 
 # Dependencies
-    - Linux: install "make"
-
     - Requirements (make configure)
 - Troubleshooting
