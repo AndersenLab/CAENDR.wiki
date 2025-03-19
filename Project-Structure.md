@@ -7,8 +7,8 @@ These form almost all of the source code for the project - 99% of the work happe
 
 | Name | Path | Description | Code | Wiki |
 | ---- | ---- | ----------- | ---- | ---- |
-| Modules | `src/modules`    | Individual applications that may be run separately. Many different modules across the project. | link | link |
-| Package | `src/pkg/caendr` | A library of shared code used by all modules. One single package shared across the project.    | link | link |
+| Modules | `src/modules`    | Individual applications that may be run separately. Many different modules across the project. | [link](../blob/development/src/modules/README.md) | [link](#service-modules) |
+| Package | `src/pkg/caendr` | A library of shared code used by all modules. One single package shared across the project.    | [link](../blob/development/src/pkg/caendr/README.md) | [link](#package) |
 
 In addition, there are a few other top-level folders that might be of interest:
 - `env` - Environment files for configuring variables, secrets, etc.
@@ -19,15 +19,12 @@ In addition, there are a few other top-level folders that might be of interest:
 
 This directory contains:
 * `modules`: 
-    * [Site](../modules/site/README.md)
+    * [Site](../blob/development/src/modules/site/README.md)
     * [API Pipeline Tasks](modules/api/pipeline-task/README.md)
     * [Database Operations](modules/db_operations/README.md)
     * [Heritability](modules/heritability/README.md)
     * [Image Thumbnail Generator](modules/img_thumb_gen/README.md)
     * [Indel Primer](modules/indel_primer/README.md)
-
-* `pkg`: The CAENDR python package which contains libraries for accessing cloud services, models defining CAENDR internal data, utility functions that are commonly reused, and service libraries for interacting with CAENDR data. Modules include the CAENDR package in addition to their requirements.txt file.
-    * [pkg/caendr](pkg/caendr/README.md)
 
 
 # Service Modules
@@ -41,8 +38,8 @@ These modules are used to build the user-facing CaeNDR website.  NOTE that only 
 
 | Name | Path | Description | Code | Wiki |
 | ---- | ---- | ----------- | ---- | ---- |
-| Site v1 (DEPRECATED) | `src/modules/site`    | The original codebase for the old "CeNDR" site (not a typo). | link | link |
-| Site v2 (Current)    | `src/modules/site-v2` | The codebase for the current CaeNDR site, as of early 2025.  | link | link |
+| Site v1 (DEPRECATED) | `src/modules/site`    | The original codebase for the old "CeNDR" site (not a typo). | [link](../blob/development/src/modules/site/README.md) | link |
+| Site v2 (Current)    | `src/modules/site-v2` | The codebase for the current CaeNDR site, as of early 2025.  | [link](../blob/development/src/modules/site-v2/README.md) | link |
 
 
 ## Tool Modules
