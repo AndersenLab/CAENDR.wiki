@@ -15,18 +15,6 @@ In addition, there are a few other top-level folders that might be of interest:
 - `tf` - Terraform configuration, for deployment. (Might be deprecated?)
 
 
-# Source Code - `src`
-
-This directory contains:
-* `modules`: 
-    * [Site](../blob/development/src/modules/site/README.md)
-    * [API Pipeline Tasks](modules/api/pipeline-task/README.md)
-    * [Database Operations](modules/db_operations/README.md)
-    * [Heritability](modules/heritability/README.md)
-    * [Image Thumbnail Generator](modules/img_thumb_gen/README.md)
-    * [Indel Primer](modules/indel_primer/README.md)
-
-
 # Service Modules
 
 Directories containing source code, Dockerfiles, Makefiles, etc. for each service module ("module").  Modules are individual applications that may be run separately, either constantly in the background or on-demand.
@@ -48,10 +36,10 @@ These modules are used to build & run the site tools, i.e. the lab-produced tool
 
 | Name | Path | Description | Code | Wiki |
 | ---- | ---- | ----------- | ---- | ---- |
-| Database Operations | `src/modules/db_operations`      | The parent module that runs all tools.                         | link | link |
-| Heritability Proxy  | `src/modules/heritability_proxy` | Code to pull, build, & run the Heritability tool Docker image. | link | link |
-| Indel Primer        | `src/modules/indel_primer`       | Source code for the Pairwise Indel Finder tool.                | link | link |
-| Nemascan Proxy      | `src/modules/nemascan-proxy`     | Code to pull, build, & run the NemaScan tool Docker image.     | link | link |
+| Database Operations | `src/modules/db_operations`      | The parent module that runs all tools.                         | [link](../blob/development/src/modules/db_operations/README.md) | link |
+| Heritability Proxy  | `src/modules/heritability_proxy` | Code to pull, build, & run the Heritability tool Docker image. | [link](../blob/development/src/modules/heritability_proxy/README.md) | link |
+| Indel Primer        | `src/modules/indel_primer`       | Source code for the Pairwise Indel Finder tool.                | [link](../blob/development/src/modules/indel_primer/README.md) | link |
+| Nemascan Proxy      | `src/modules/nemascan-proxy`     | Code to pull, build, & run the NemaScan tool Docker image.     | [link](../blob/development/src/modules/nemascan-proxy/README.md) | link |
 
 Note that the Heritability and Nemascan tools are built & run entirely from separate repositories, whereas the Indel Finder tool is defined in this repository.
 
@@ -62,9 +50,9 @@ These are miscellaneous modules that run in the background of the site.  They ar
 
 | Name | Path | Description | Code | Wiki |
 | ---- | ---- | ----------- | ---- | ---- |
-| API Pipeline Tasks        | `src/modules/api/pipeline-task` | API that handles requests for jobs - scheduling marking as complete, etc. | link | link |
-| Image Thumbnail Generator | `src/modules/img_thumb_gen`     | Automatically generates thumbnail-size images on strain picture file uploads. | link | link |
-| Maintenance               | `src/modules/maintenance`       | Fallback "maintenance" page if site is down (?) | link | link |
+| API Pipeline Tasks        | `src/modules/api/pipeline-task` | API that handles requests for jobs - scheduling marking as complete, etc. | [link](../blob/development/src/modules/pipeline-task/README.md) | link |
+| Image Thumbnail Generator | `src/modules/img_thumb_gen`     | Automatically generates thumbnail-size images on strain picture file uploads. | [link](../blob/development/src/modules/img_thumb_gen/README.md) | link |
+| Maintenance               | `src/modules/maintenance`       | Fallback "maintenance" page if site is down (?) | [link](../blob/development/src/modules/maintenance/README.md) | link |
 
 
 
