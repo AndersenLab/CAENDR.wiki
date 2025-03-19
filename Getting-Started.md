@@ -11,23 +11,23 @@ NOTE: This project was developed on MacOS, and as such this documentation will f
 
 Ask in MS teams for the DevOps service-account json file. Create a local folder under your home directory named `~/.gcp` and copy the service account json file to that folder.
 ```bash
-$ mkdir ~/.gcp
+mkdir ~/.gcp
 open -a Finder ~/.gcp 
 ```
 The last line should open MacOS Finder on the `~/.gcp/` folder. Drop the `.json` service account file there. 
 
 
-## Software / App Downloads
+# Software / App Downloads
 
 A list of applications used for development, along with download & app-specific setup instructions.
 
-### Visual Studio Code
+## Visual Studio Code
 
 - Download from https://code.visualstudio.com/
 - Install the following extension(s):
   - "Python" (should have 96M downloads)
 
-### Docker
+## Docker
 
 - Download from https://docs.docker.com/get-started/get-docker/
 
