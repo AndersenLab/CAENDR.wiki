@@ -1,25 +1,23 @@
-Project Structure
-- Site
-- Modules
-- etc
-
 This document outlines the high-level structure of the CaeNDR repository, with notes on external data sources.
 
-The codebase primarily consists of two components:
+# Overview
+
+The codebase primarily consists of two types of components, contained in the `src` directory:
 - Modules: Individual applications that may be run separately.
 - Package: A library of shared code used by all modules.
 
-Top-Level
-- `env` - Environment files
-- `src` - Source code for the project. 99% of the work happens here.
-- `tf`
+These form almost all of the source code for the project. 99% of the work happens here.
+
+In addition, there are a few other top-level folders that might be of interest:
+- `env` - Environment files for configuring variables, secrets, etc.
+- `tf` - Terraform configuration, for deployment. (Might be deprecated?)
 
 
 # Source Code - `src`
 
 This directory contains:
-* `modules`: Directories containing source code, Dockerfiles, Makefiles, etc... for each Service Module.
-    * [Site](modules/site/README.md)
+* `modules`: 
+    * [Site](../modules/site/README.md)
     * [API Pipeline Tasks](modules/api/pipeline-task/README.md)
     * [Database Operations](modules/db_operations/README.md)
     * [Heritability](modules/heritability/README.md)
@@ -30,9 +28,14 @@ This directory contains:
     * [pkg/caendr](pkg/caendr/README.md)
 
 
-# Modules
+# Service Modules
+
+Directories containing source code, Dockerfiles, Makefiles, etc. for each service module ("module").  Modules are individual applications that may be run separately, either constantly in the background or on-demand.
+
 
 ## Site Module(s)
+
+These modules are used to build the user-facing CaeNDR website.  NOTE that only `site-v2` should be used!
 
 | Title | Path | Description | Code | Wiki |
 | ----- | ---- | ----------- | ---- | ---- |
@@ -42,7 +45,7 @@ This directory contains:
 
 ## Tool Modules
 
-These modules are used to build & run the site tools.
+These modules are used to build & run the site tools, i.e. the lab-produced tool codebases that perform specific data operations.
 
 | Title | Path | Description | Code | Wiki |
 | ----- | ---- | ----------- | ---- | ---- |
@@ -56,7 +59,7 @@ Note that the Heritability and Nemascan tools are built & run entirely from sepa
 
 ## Background Modules
 
-These are miscellaneous modules that run in the background of the site.
+These are miscellaneous modules that run in the background of the site.  They are typically specialized for a single task or set of tasks, and are run as needed.
 
 | Title | Path | Description | Code | Wiki |
 | ----- | ---- | ----------- | ---- | ---- |
