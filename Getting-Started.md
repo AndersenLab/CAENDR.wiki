@@ -2,12 +2,15 @@
 
 This page describes how to install all the required software to run CaeNDR locally.
 
+NOTE: This project was developed on MacOS, and as such this documentation will focus on Mac.
+
+
 # Credentials
 
 ## GCP Credentials
 
 Ask in MS teams for the DevOps service-account json file. Create a local folder under your home directory named `~/.gcp` and copy the service account json file to that folder.
-```
+```bash
 $ mkdir ~/.gcp
 open -a Finder ~/.gcp 
 ```
@@ -20,34 +23,35 @@ A list of applications used for development, along with download & app-specific 
 
 ### Visual Studio Code
 
-Download from https://code.visualstudio.com/
-Install the extension: "Python" (should have 96M downloads)
+- Download from https://code.visualstudio.com/
+- Install the following extension(s):
+  - "Python" (should have 96M downloads)
 
 ### Docker
 
-Download from https://docs.docker.com/desktop/install/mac-install/
+- Download from https://docs.docker.com/get-started/get-docker/
 
 
 # MacOS / Linux Requirements
 
-### Homebrew
+## Homebrew
 
-```
-$ cd $HOME
-$ mkdir homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip 1 -C homebrew
-```
+1.  Install Homebrew using cURL on the command line:
+    ```bash
+    cd $HOME
+    mkdir homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip 1 -C homebrew
+    ```
 
-Find out which shell you are using: 
-```
-echo $SHELL
-```
+2.  Find out which shell you are using: 
+    ```bash
+    echo $SHELL
+    ```
+    If you see "bash" then update the `~/.bash_profile` in the next step. If you see `zsh` as your shell, then update the file `~/.zprofile`
 
-If you see "bash" then update the `~/.bash_profile` in the next step. If you see `zsh` as your shell, then update the file `~/.zprofile`
-
-Add this line to the bottom of your file `~/.bash_profile`, or `.zprofile`.
-```
-export PATH=$HOME/homebrew/bin:$PATH
-```
+3.  Add this line to the bottom of your file `~/.bash_profile`, or `.zprofile`, as determined in the previous step:
+    ```bash
+    export PATH=$HOME/homebrew/bin:$PATH
+    ```
 
 
 # Dependencies
