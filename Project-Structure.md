@@ -36,8 +36,8 @@ This directory contains:
 
 | Title | Path | Description | Code | Wiki |
 | ----- | ---- | ----------- | ---- | ---- |
-| Site v1 (DEPRECATED) | <span style="white-space:nowrap;">`src/modules/site`</span>    | The original codebase for the old "CeNDR" site (not a typo). | link | link |
-| Site v2 (Current)    | <span style="white-space:nowrap;">`src/modules/site-v2`</span> | The codebase for the current CaeNDR site, as of early 2025.  | link | link |
+| Site v1 (DEPRECATED) | `src/modules/site`    | The original codebase for the old "CeNDR" site (not a typo). | link | link |
+| Site v2 (Current)    | `src/modules/site-v2` | The codebase for the current CaeNDR site, as of early 2025.  | link | link |
 
 
 ## Tool Modules
@@ -46,10 +46,10 @@ These modules are used to build & run the site tools.
 
 | Title | Path | Description | Code | Wiki |
 | ----- | ---- | ----------- | ---- | ---- |
-| Database Operations | <span style="white-space:nowrap;">`src/modules/db_operations`</span>      | The parent module that runs all tools.                         | link | link |
-| Heritability Proxy  | <span style="white-space:nowrap;">`src/modules/heritability_proxy`</span> | Code to pull, build, & run the Heritability tool Docker image. | link | link |
-| Indel Primer        | <span style="white-space:nowrap;">`src/modules/indel_primer`</span>       | Source code for the Pairwise Indel Finder tool.                | link | link |
-| Nemascan Proxy      | <span style="white-space:nowrap;">`src/modules/nemascan-proxy`<span> | Code to pull, build, & run the NemaScan tool Docker image.     | link | link |
+| Database Operations | `src/modules/db_operations`      | The parent module that runs all tools.                         | link | link |
+| Heritability Proxy  | `src/modules/heritability_proxy` | Code to pull, build, & run the Heritability tool Docker image. | link | link |
+| Indel Primer        | `src/modules/indel_primer`       | Source code for the Pairwise Indel Finder tool.                | link | link |
+| Nemascan Proxy      | `src/modules/nemascan-proxy`     | Code to pull, build, & run the NemaScan tool Docker image.     | link | link |
 
 Note that the Heritability and Nemascan tools are built & run entirely from separate repositories, whereas the Indel Finder tool is defined in this repository.
 
