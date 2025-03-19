@@ -54,9 +54,71 @@ A list of applications used for development, along with download & app-specific 
     ```
 
 
+# Configuration
+
+## Configure Terminal to use `x86_64`
+
+This appears to be a holdover from a (much) earlier stage of the project, and may or may not be relevant on modern devices. If your terminal puts out the correct result for the final step, you may be able to skip this.
+
+1. Open Finder on your Mac
+2. Navigate to `Applications/Utilities/Terminal.app`
+3. Right-click "GetInfo"
+4. Enable the checkbox "Open with Rosetta"
+5. Close and reopen the Terminal app
+6. Inside Terminal, type:
+    ```bash
+    arch
+    ```
+    Expected result:
+    ```bash
+    i386
+    ```
+
+
+## Install Dependencies with Homebrew
+
+Make sure to install Homebrew on your machine (instructions above).
+
+```
+arch -x86_64 brew  update
+arch -x86_64 brew install pyenv OpenSSL readline gettext xz
+```
+
+Edit your `~/.bash_profile` and add this to the bottom of the file. If the file `~/.bash_profile` doesn't exist, check if you are using a different shell (eg: zsh, etc); in that case, you might need to edit the file `~/.zshrc` or `~/.zprofile` instead.
+
+```
+# if using bash, do 
+nano ~/.bash_profile
+# if using zsh then 
+nano ~/.zprofile
+
+export PATH=$HOME/.pyenv/bin:$PATH
+eval "$(pyenv init --path)"
+eval "$(pyenv init -)"
+
+# if using bash, do 
+source ~/.bash_profile
+# if using zsh then 
+source ~/.zprofile
+
+pyenv install 3.7.12
+pyenv global 3.7.12
+pip install virtualenv
+``` 
+
+Expected Outputs:
+```
+$ python -V
+Python 3.7.12
+
+$ virtualenv --version
+virtualenv 20.13.0 from /Users/rbv218/.pyenv/versions/3.7.12/lib/python3.7/site-packages/virtualenv/__init__.py
+```
+
+
+
 # Dependencies
     - Linux: install "make"
-    - Set terminal
-    - Dependencies
+
     - Requirements (make configure)
 - Troubleshooting
