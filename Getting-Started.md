@@ -4,6 +4,8 @@ This page describes how to install all the required software to run CaeNDR local
 
 NOTE: This project was developed on MacOS, and as such this documentation will focus on Mac.
 
+<br/>
+
 
 # Credentials
 
@@ -15,6 +17,8 @@ mkdir ~/.gcp
 open -a Finder ~/.gcp 
 ```
 The last line should open MacOS Finder on the `~/.gcp/` folder. Drop the `.json` service account file there. 
+
+<br/>
 
 
 # Software / App Downloads
@@ -30,6 +34,8 @@ A list of applications used for development, along with download & app-specific 
 ## Docker
 
 - Download from https://docs.docker.com/get-started/get-docker/
+
+<br/>
 
 
 # MacOS / Linux Requirements
@@ -60,6 +66,8 @@ Setup requires `make` which can be installed with:
 ```bash
 sudo apt-get update && sudo apt-get install build-essential
 ```
+
+<br/>
 
 
 # Configuration
@@ -165,6 +173,8 @@ gcloud auth configure-docker
 export ENV={ENV_TO_DEPLOY}
 ```
 
+<br/>
+
 
 # Show Available Resources
 
@@ -181,6 +191,8 @@ or
 ```bash
 make help
 ```
+
+<br/>
 
 
 # Troubleshooting
