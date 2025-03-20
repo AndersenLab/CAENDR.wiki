@@ -5,7 +5,7 @@ Getting set up? Start here!
 
 Want to make changes?
 - Make Changes
-- Deployment
+- Deployment(Deployment)
 
 Having trouble?
 - Troubleshooting
