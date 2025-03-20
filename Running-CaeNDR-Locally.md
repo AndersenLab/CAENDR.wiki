@@ -2,12 +2,15 @@
 
 This document describes how to run the CaeNDR project locally.
 
-First check out "Getting Started".
+FIRST, please perform all required setup steps in ["Getting Started"](Getting-Started)!  If you cannot get something to run here, please make sure it's not a setup problem!
 
-- Site
-    - Running the Database Proxy with Docker (start & stop)
-    - Running App
-- Modules
+There are a few components of the site you might want / need to run:
+
+| Component | Application | Description | Link |
+| --- | --- | --- | --- |
+| Database Proxy | Docker | Local connection to the GCP database. Must be started & stopped. REQUIRED to run the site! | [Read more](#database-proxy-docker) |
+| Site Module    | VSCode (Flask App) | The CaeNDR front-end site / web app. | [Read more](#site-module) |
+| Other Modules  | VSCode | Other independent modules involved in the CaeNDR project. | [Read more](#other-modules) |
 
 
 # Environment Variables
