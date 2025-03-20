@@ -32,11 +32,17 @@ This section describes how to compile your changed code and upload it to GCP, wh
     export GOOGLE_APPLICATION_CREDENTIALS={ PATH_TO_GCP_CREDENTIALS }
     ```
 
-3.  Increment the versions for each module that is being updated as part of the deployment:
+3.  (Re)authenticate with `gcloud`, if necessary ([read more](???)):
+    ```bash
+    gcloud auth login
+    ```
+    * Note: Make sure you authorize with the correct GCP project.
+
+4.  Increment the versions for each module that is being updated as part of the deployment:
     * Update the `version` property for the module in the `/env/{env}/global.env`
     * Update `version` in the file `src/modules/{module_name}/module.env`
 
-4.  Move to each module folder and configure the modules for deployment:
+5.  Move to each module folder and configure the modules for deployment:
     ```bash
     cd src/modules/{module_name}
     make configure
@@ -44,12 +50,12 @@ This section describes how to compile your changed code and upload it to GCP, wh
     * The module root folder should now contain a *.env* file
     * The module root folder SHOULD NOT contain a *venv* folder
 
-5.  Push the module to GCR (src/modules/{module_name}):
+6.  Push the module to GCR (src/modules/{module_name}):
     ```bash
     make publish
     ```
 
-6.  When the command completes, check the [GCR](https://console.cloud.google.com/gcr/images/caendr/global/caendr-db-operations?authuser=1&project=caendr) and confirm your image with the proper version tag is appearing.
+7.  When the command completes, check the [GCR](https://console.cloud.google.com/gcr/images/caendr/global/caendr-db-operations?authuser=1&project=caendr) and confirm your image with the proper version tag is appearing.
 
 <br/>
 
@@ -96,7 +102,7 @@ Currently, the pushed site image(s) are deployed via Google Cloud Run.  They use
 
 ## Deploying with Terraform & Google App Engine - Old Method (DEPRECATED)
 
-This is the old way we used to deploy the CaeNDR site.  It is only included here for completeness.
+This is the old way we used to deploy the CaeNDR site; it is only included here for completeness.  Note that this method deploys all(?) modules together, which (a) is rather inefficient and (b) can create race conditions.
 
 1.  Push any new images that need to be deployed, as [described above](#publishing-a-new-version).
 
@@ -106,6 +112,8 @@ This is the old way we used to deploy the CaeNDR site.  It is only included here
     ```bash
     make cloud-resource-deploy
     ```
+
+Targeted deployment for individual modules / components was under construction until isolated TF states could be establish for each module, but since we've moved away from this deployment model, I believe this is no longer relevant.
 
 <br/>
 
@@ -117,7 +125,9 @@ This is the old way we used to deploy the CaeNDR site.  It is only included here
 # Troubleshooting
 
 * Even if ENV and GOOGLE_APPLICATION_CREDENTIALS are set correctly you will need to be [logged into gcloud and configure docker](#setting-the-environment-and-gcloud-login) to enable publishing containers to GCR since the service account does not have permissions to publish.
+
 * Sometimes after deployment of the full application the ext_assets folder will not copy to the GCP static bucket, but terraform state will reflect the correct bucket resources. You'll notice the CeNDR logo and worms video will not show up on the home page. Simply redeploy the full application and the assets should be correctly copied to the GCP static bucket, fixing the issue.
+
 * Deployment will not work if a virtual environment exists in `img_thumb_gen`, giving an error like the following:
     ```
     ╷
@@ -131,9 +141,5 @@ This is the old way we used to deploy the CaeNDR site.  It is only included here
     make: *** [cloud-resource-deploy] Error 1
     ```
   Remove the `venv` directory and try redeploying.
+
 * Due to a race condition, sometimes Terraform will attempt to access the new site image before it has been built and published to GCP. Manually publishing the image by running `make publish` in `src/modules/site` (or `src/modules/site-v2`), then deploying, should fix this issue.
-
-
-## Deployment of Individual Components
--------------------------------------------------------------------
-Targeted deployment is under construction until isolated TF states can be establish for each module.
