@@ -59,7 +59,7 @@ You may need to do this for each window for multiple apps.
 
 # Database Proxy (Docker)
 
-The database proxy serves as your local connection to the GCP SQL databases that hold the bulk of CaeNDR's scientific data - both lab data (worm identities, etc) and app data (user identities, etc).  It must be running in order for the local site to work.
+The [Google Cloud SQL proxy](https://cloud.google.com/sql/docs/mysql/quickstart-proxy-test#macos-64-bit) serves as your local connection to the Google Cloud Platform SQL instance(s) that hold the bulk of CaeNDR's scientific data.  It MUST be running in the background in order for the local web app (i.e. the CaeNDR site) to work, as well as a few of the other modules.
 
 NOTE: Once you're done working on the local site, we recommend stopping the proxy.  (Your PC probably won't explode if you don't, but it is best practice.)
 
@@ -93,6 +93,13 @@ NOTE: Once you're done working on the local site, we recommend stopping the prox
     Please note that most of these values, in particular the `CONTAINER_ID`, will be different on your machine. (Also, you may have other Docker containers running on your machine - we're specifically checking for the `caendr-cloud-sql-proxy` container.)
 
 5.  Keep this docker container running while running the site below.
+
+
+Note: As a fallback, the SQL proxy start command looks something like this in the background:
+```bash
+./cloud_sql_proxy -instances=${GOOGLE_CLOUD_PROJECT_ID}:${GOOGLE_CLOUD_REGION}:${MODULE_DB_OPERATIONS_INSTANCE_NAME} -dir=/cloudsql &
+```
+However, we do NOT recommend running this directly, without at least attempting to use the `make` command first.
 
 
 
@@ -189,26 +196,19 @@ We don't necessarily recommend going this route if you can avoid it, but if you 
 
 # Other Modules
 
-## Running modules locally
--------------------------------------------------------------------
-Set ENV and GOOGLE_APPLICATION_CREDENTIALS environment variables:
-```bash
-export MODULE_DB_OPERATIONS_CONNECTION_TYPE=localhost
-export MODULE_DB_TIMEOUT=3
-export ENV={ENV_TO_DEPLOY}
-export GOOGLE_APPLICATION_CREDENTIALS={PATH_TO_GCP_CREDENTIALS}
-```
+Each individual module is a bit different, but the general pattern to run them is as follows:
 
-If the module requires a connection to the Cloud SQL instance, you will need to keep the [Google Cloud SQL proxy](https://cloud.google.com/sql/docs/mysql/quickstart-proxy-test#macos-64-bit) running in the background:
-```bash
-./cloud_sql_proxy -instances=${GOOGLE_CLOUD_PROJECT_ID}:${GOOGLE_CLOUD_REGION}:${MODULE_DB_OPERATIONS_INSTANCE_NAME} -dir=/cloudsql &
-```
-or
-```bash
-make cloud-sql-proxy-start
-```
+1.  Make sure the Database Proxy is running ([see steps above](#database-proxy-docker)), if the module you want to run requires it. If you're not sure, it won't hurt to run it just in case.
 
-Then switch to a different terminal prompt and change to the module's src directory:
-```bash
-make run
-```
+2.  Set the required environment variables ([see steps above](#environment-variables)).
+
+3.  Set a few extra environment variables to configure the module:
+    ```bash
+    export MODULE_DB_OPERATIONS_CONNECTION_TYPE=localhost
+    export MODULE_DB_TIMEOUT=3
+    ```
+
+4.  Navigate to the module's src directory, and use `make` to run it:
+    ```bash
+    make run
+    ```
