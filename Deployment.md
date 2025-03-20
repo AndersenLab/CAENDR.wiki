@@ -2,6 +2,10 @@
 
 This page outlines how to deploy a new version of a module to the public site.
 
+There are two steps required to deploy a new version:
+1.  Compile the (changed) code to a Docker image, and push it to GCP.
+2.  Deploy the pushed image to the relevant Cloud Run Service.
+
 <br/>
 
 ***
@@ -9,16 +13,16 @@ This page outlines how to deploy a new version of a module to the public site.
 <br/>
 
 
-# Publishing a Module as a Docker Image
+# Pushing a Module as a Docker Image
 
-This section describes how to compile your changed code and upload it to GCP, where it can then be deployed.  All(?) of the CaeNDR modules are compiled as Docker containers, which are published to the Google Cloud Registry.
+This section describes how to compile your changed code and upload it to GCP, where it can then be deployed.  All(?) of the CaeNDR modules are compiled as Docker containers, which are pushed to the Google Cloud Registry.
 
 **Pre-requisites:**
 - Ensure that you are logged in to the GCLOUD GCP project in the CLI, or using a devops service account.
 
 <br/>
 
-## Publishing a New Version
+## Pushing a New Version
 
 1.  Open a terminal at the root of the project.
 
@@ -40,7 +44,7 @@ This section describes how to compile your changed code and upload it to GCP, wh
     * The module root folder should now contain a *.env* file
     * The module root folder SHOULD NOT contain a *venv* folder
 
-5.  Publish the module to GCR (src/modules/{module_name}):
+5.  Push the module to GCR (src/modules/{module_name}):
     ```bash
     make publish
     ```
@@ -54,17 +58,17 @@ This section describes how to compile your changed code and upload it to GCP, wh
 <br/>
 
 
-# Deploying a Published Image
+# Deploying a Pushed Image
 
 This section describes how to deploy a new version of the code, once it has been pushed to GCP.
 
-Currently, the published site image(s) are deployed via Google Cloud Run.  They used to be deployed from the command line to App Engine, using Terraform, but this has been deprecated.  A section on the App Engine process is retained here for the sake of completeness, but it should NOT be used.
+Currently, the pushed site image(s) are deployed via Google Cloud Run.  They used to be deployed from the command line to App Engine, using Terraform, but this has been deprecated.  A section on the App Engine process is retained here for the sake of completeness, but it should NOT be used.
 
 <br/>
 
 ## Deploying Manually with Google Cloud Run
 
-1.  Push any new images that need to be deployed, as [described above](#publishing-a-new-version).
+1.  Push any new images that need to be deployed, as [described above](#pushing-a-new-version).
 
 2.  In a browser, navigate to [Google Cloud Run](https://console.cloud.google.com/run) in the GCP console.
 
