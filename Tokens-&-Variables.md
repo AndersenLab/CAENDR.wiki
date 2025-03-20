@@ -34,6 +34,10 @@ A few notes:
 
 # Site Environment Variables
 
+This is NOT an extensive list of all environment variables required to use the site!  Rather, this is an outline of most of the "custom" environment variables defined & used by the CaeNDR source code, specifically for running the site.
+
+All environment variables here are directly read & used in the source code itself.
+
 
 ## Module Configuration
 
@@ -79,13 +83,14 @@ Override:
 
 ## Filepaths & Filenames
 
-### Miscellaneous Files
+All(?) filepaths and filenames are handled as "tokenized strings", i.e. strings that may contain one or more "Token" values ([see above](#tokens)).
+
+### BAM/BAI Files
 
 | Variable | Description | File Type |
 | :------- | :---------- | :-------- |
-| `BAM_BAI_PREFIX` | 
-| `BAM_BAI_DOWNLOAD_SCRIPT_NAME` | 
-| `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown |
+| `BAM_BAI_PREFIX` | The location of the BAM and BAI files within the private bucket. | - |
+| `BAM_BAI_DOWNLOAD_SCRIPT_NAME` | The filename to download the "download BAM/BAI files" script with; that is, the filename that the user will see when they generate this file & download it. | Bash (`.sh`) |
 
 
 ### FASTA Files
@@ -103,10 +108,18 @@ Files used primarily to build the SQL database tables.
 
 | Variable | Description | File Type |
 | :------- | :---------- | :-------- |
-| `GENE_GTF_FILENAME`  | ... | Zipped GTF (`.gtf.gz`)  |
-| `GENE_GFF_FILENAME`  | ... | Zipped GFF (`.gff3.gz`) |
-| `GENE_IDS_FILENAME`  | ... | Zipped Text (`.txt.gz`) |
-| `SVA_CSVGZ_FILENAME` | ... | Zipped CSV (`.csv.gz`)  |
+| `GENE_GFF_FILENAME`  | Name of the file used to build the "Wormbase Gene Summary" table. Name only - path is set elsewhere. | Zipped GFF (`.gff3.gz`) |
+| `GENE_GTF_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped GTF (`.gtf.gz`)  |
+| `GENE_IDS_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped Text (`.txt.gz`) |
+| `SVA_CSVGZ_FILENAME` | Name of the file used to build the "Strain Variant Annotation" table. Name only - path is set elsewhere. | Zipped CSV (`.csv.gz`)  |
+
+### Miscellaneous Files
+
+Other files used to populate the site.
+
+| Variable | Description | File Type |
+| :------- | :---------- | :-------- |
+| `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown (`.md`) |
 
 
 ## Misc
