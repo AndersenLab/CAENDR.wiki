@@ -12,6 +12,7 @@ There are a few components of the site you might want / need to run:
 | Site Module    | VSCode (Flask App) | The CaeNDR front-end site / web app. | [Read more](#site-module) |
 | Other Modules  | VSCode | Other independent modules involved in the CaeNDR project. | [Read more](#other-modules) |
 
+<br/>
 
 ## Important Notes (Please Read, I promise it's quick)
 - For the site to work locally, you MUST have done all of the following:
@@ -39,6 +40,7 @@ The following two environment variables must be set to run the site locally:
 
 Note: Make sure they're defined in the terminal / thread / etc you're using to run the site.  It's very easy to pop open a new window, switch over to VSCode, etc. and forget that you haven't defined them in the new thread yet. (I say this because I've done it. Many times.)
 
+<br/>
 
 ## Setting Environment Variables
 
@@ -63,6 +65,7 @@ The [Google Cloud SQL proxy](https://cloud.google.com/sql/docs/mysql/quickstart-
 
 NOTE: Once you're done working on the local site, we recommend stopping the proxy.  (Your PC probably won't explode if you don't, but it is best practice.)
 
+<br/>
 
 ## Starting the Database Proxy
 
@@ -101,7 +104,7 @@ Note: As a fallback, the SQL proxy start command looks something like this in th
 ```
 However, we do NOT recommend running this directly, without at least attempting to use the `make` command first.
 
-
+<br/>
 
 ## Stopping the Database Proxy
 
@@ -143,6 +146,8 @@ Once you are done working on the site and no longer need the database, we recomm
 
 To run the CaeNDR web app locally, we recommend using VSCode.  To install and set up, see [Getting Started](Getting-Started).
 
+<br/>
+
 ## Running through Terminal -> VSCode
 
 1.  Make sure the Database Proxy is running ([see steps above](#database-proxy-docker)).
@@ -170,6 +175,7 @@ To run the CaeNDR web app locally, we recommend using VSCode.  To install and se
 
 7.  From the DEBUG->List of options, select "Run Site-v2 (requires a local Postgres instance or cloud-sql-proxy)" and click "Play".
 
+<br/>
 
 ## Running through VSCode Directly
 
