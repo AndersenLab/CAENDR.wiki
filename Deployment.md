@@ -2,15 +2,23 @@
 
 This page outlines how to deploy a new version of a module to the public site.
 
+<br/>
 
-# Deploying the Site
+***
 
-*Pre-requisites*: 
-- Ensure that you are logged in to the GCLOUD GCP project in the CLI, or using a devops service account.
+<br/>
 
-## Publishing a New Version
+
+# Publishing a Module as a Docker Image
 
 This section describes how to compile your changed code and upload it to GCP, where it can then be deployed.  All(?) of the CaeNDR modules are compiled as Docker containers, which are published to the Google Cloud Registry.
+
+**Pre-requisites:**
+- Ensure that you are logged in to the GCLOUD GCP project in the CLI, or using a devops service account.
+
+<br/>
+
+## Publishing a New Version
 
 1.  Open a terminal at the root of the project.
 
@@ -39,13 +47,22 @@ This section describes how to compile your changed code and upload it to GCP, wh
 
 6.  When the command completes, check the [GCR](https://console.cloud.google.com/gcr/images/caendr/global/caendr-db-operations?authuser=1&project=caendr) and confirm your image with the proper version tag is appearing.
 
+<br/>
 
-## Deploying a Published Image
+***
+
+<br/>
+
+
+# Deploying a Published Image
+
+This section describes how to deploy a new version of the code, once it has been pushed to GCP.
 
 Currently, the published site image(s) are deployed via Google Cloud Run.  They used to be deployed from the command line to App Engine, using Terraform, but this has been deprecated.  A section on the App Engine process is retained here for the sake of completeness, but it should NOT be used.
 
+<br/>
 
-### Deploying Manually with Google Cloud Run
+## Deploying Manually with Google Cloud Run
 
 1.  Push any new images that need to be deployed, as [described above](#publishing-a-new-version).
 
@@ -71,8 +88,9 @@ Currently, the published site image(s) are deployed via Google Cloud Run.  They 
 
 9.  Once the new site version is active, *check it in your browser!*
 
+<br/>
 
-### Deploying with Terraform & Google App Engine - Old Method (DEPRECATED)
+## Deploying with Terraform & Google App Engine - Old Method (DEPRECATED)
 
 This is the old way we used to deploy the CaeNDR site.  It is only included here for completeness.
 
@@ -84,6 +102,12 @@ This is the old way we used to deploy the CaeNDR site.  It is only included here
     ```bash
     make cloud-resource-deploy
     ```
+
+<br/>
+
+***
+
+<br/>
 
 
 # Troubleshooting
