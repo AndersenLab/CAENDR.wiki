@@ -65,12 +65,15 @@ See (GCloud docs)
 
 ## GCP Bucket Names
 
+See (buckets page?)
+
 | Variable | Description |
 | :------- | :---------- |
-| `MODULE_SITE_BUCKET_PHOTOS_NAME`  | The "photos" bucket name.  |
-| `MODULE_SITE_BUCKET_ASSETS_NAME`  | The "assets" bucket name.  |
-| `MODULE_SITE_BUCKET_PRIVATE_NAME` | The "private" bucket name. |
-| `MODULE_SITE_BUCKET_PUBLIC_NAME`  | The "public" bucket name.  |
+| `MODULE_SITE_BUCKET_PHOTOS_NAME`   | The "photos" bucket name.  |
+| `MODULE_SITE_BUCKET_ASSETS_NAME`   | The "assets" bucket name.  |
+| `MODULE_SITE_BUCKET_PRIVATE_NAME`  | The "private" bucket name. |
+| `MODULE_SITE_BUCKET_PUBLIC_NAME`   | The "public" bucket name.  |
+| `MODULE_DB_OPERATIONS_BUCKET_NAME` | The "db" bucket name. |
 | `MODULE_SITE_BUCKET_DATASET_RELEASE_NAME` | ... |
 
 Override:
