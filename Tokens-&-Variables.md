@@ -2,6 +2,18 @@
 
 Tokens are changing values that may be used in strings.  They are typically used in filenames / filepaths, to distinguish e.g. between data files for different species or different releases.
 
+For example, some filepaths may be given in the format:
+```
+... /{ SPECIES }/{ RELEASE }/sample_file_name-{ SPECIES }-{ RELEASE }.txt
+```
+
+If we wanted to use the version of this file associated with **C. elegans** from the (made-up) CaeNDR release on Jan 1, 2000, we would look for the file:
+```
+... /c_elegans/20000101/sample_file_name-c_elegans-20000101.txt
+```
+
+## Token List
+
 | Token | Description | Values |
 | :---- | :---------- | :----- |
 | `SPECIES` | The relevant *Caenorhabditis* species for a given dataset or operation. The (unofficial) format is genus initial + underscore + species name -- in our case, this means all valid values begin with `c_`. | `c_elegans`, `c_briggsae`, `c_tropicalis` |
