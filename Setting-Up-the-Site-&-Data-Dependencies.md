@@ -28,14 +28,19 @@ Nemascan requires species data to be manually uploaded to cloud storage to make 
 
 # Data Dependencies
 
-##  Website Requirements
--------------------------------------------------------------------
-To allow the website to write to the google sheet where orders are recorded, you must add the Google Sheets service account as an editor for the sheet {ANDERSEN_LAB_ORDER_SHEET}:
-{GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME}@{GOOGLE_CLOUD_PROJECT_ID}.iam.gserviceaccount.com
+This section outlines external data sources that are required for CaeNDR functionality.
+
+
+##  Strain Orders Google Sheet
+
+To allow the website to write to the google sheet where orders are recorded, you must add the Google Sheets service account as an editor for the sheet specified by the environment variable `ANDERSEN_LAB_ORDER_SHEET`.  The service account will be constructed from the following environment variables:
+```
+{ GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME }@{ GOOGLE_CLOUD_PROJECT_ID }.iam.gserviceaccount.com
+```
 
 
 ## SQL Database
--------------------------------------------------------------------
+
 These steps describe how to add data to the strain sheet, load it into the site database, then load the strain data, wormbase gene information, and strain variant annotation data into the site's SQL database:
 
 - `Admin -> Strain Sheet`: The google sheet linked here must be populated with the strain data that you want to load into the site's internal database.
@@ -45,10 +50,14 @@ These steps describe how to add data to the strain sheet, load it into the site 
 
 
 ## Strain Variant Annotation
--------------------------------------------------------------------
-The strain variant annotation data csv should be versioned with the date of the release having the format YYYYMMDD, compressed with gzip, and uploaded to:
 
-`${MODULE_DB_OPERATIONS_BUCKET_NAME}/strain_variant_annotation/c_elegans/WI.strain-annotation.bcsq.YYYYMMDDD.csv.gz`
+The strain variant annotation data is built from a CSV file.  This file should be:
+  - versioned with the date of the release, having the format `YYYYMMDD`.  This is referred to with the token `{ RELEASE }`
+  - compressed with `gzip`
+  - uploaded to:
+    ```
+    { MODULE_DB_OPERATIONS_BUCKET_NAME }/strain_variant_annotation/{ SPECIES }/{ RELEASE }/WI.strain-annotation.bcsq.{ RELEASE }.csv.gz
+    ```
 
 
 ## Release Files
