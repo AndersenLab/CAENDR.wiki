@@ -23,6 +23,10 @@ There are a few components of the site you might want / need to run:
 
 <br/>
 
+***
+
+<br/>
+
 
 # Environment Variables
 
@@ -45,6 +49,10 @@ export ENV=development
 ```
 
 You may need to do this for each window for multiple apps.
+
+<br/>
+
+***
 
 <br/>
 
@@ -119,6 +127,10 @@ Once you are done working on the site and no longer need the database, we recomm
 
 <br/>
 
+***
+
+<br/>
+
 
 # Site Module
 
@@ -167,6 +179,10 @@ We don't necessarily recommend going this route if you can avoid it, but if you 
 4.  Set the environment variables in the new VSCode terminal window that was spawned ([see steps above](#environment-variables)).
 
 5.  Click "Play" again.
+
+<br/>
+
+***
 
 <br/>
 
