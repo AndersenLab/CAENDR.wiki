@@ -30,3 +30,98 @@ A few notes:
 - The `SVA` token may be referred to with `RELEASE`, if the Strain Variant Annotation versioning scheme isn't relevant from a particular perspective.  (This can be a bit confusing, but also, it's pretty infrequent that we actually care about this difference.)
 - The `GENOME` token value is relevant when creating a new dataset release, and will appear on the Dataset Release page. It's mostly used to associate lab-internal versioning with CaeNDR release versioning.  It's possible for multiple releases to use the same `GENOME` value, if they're based on the same FASTA genome file.
 - The tokens `PRJ` and `WB` are holdovers from an older dataset versioning system, and don't appear to be very relevant going forward. It may be helpful to know what they meant, though, if dealing with old data.
+
+
+# Site Environment Variables
+
+
+## Module Configuration
+
+| Variable | Description |
+| :------- | :---------- |
+| `MODULE_{NAME}_CONTAINER_NAME`    | The name of the Docker container to look for to access this module. |
+| `MODULE_{NAME}_CONTAINER_VERSION` | The version tag to look for on the Docker container. |
+
+Note that the Image Thumbnail Generator module uses a slightly different format:
+
+| Variable | Description |
+| :------- | :---------- |
+| `MODULE_IMG_THUMB_GEN_SOURCE_PATH` | The path in GCP where images are held. |
+| `MODULE_IMG_THUMB_GEN_VERSION`     | The version tag to look for on the Docker container. (Same as above) |
+
+## Containerized Tool Configuration
+
+See (tools section)
+
+
+## GCloud Variables
+
+See (GCloud docs)
+
+
+## GCP Bucket Names
+
+| Variable | Description |
+| :------- | :---------- |
+| `MODULE_SITE_BUCKET_PHOTOS_NAME`  | The "photos" bucket name.  |
+| `MODULE_SITE_BUCKET_ASSETS_NAME`  | The "assets" bucket name.  |
+| `MODULE_SITE_BUCKET_PRIVATE_NAME` | The "private" bucket name. |
+| `MODULE_SITE_BUCKET_PUBLIC_NAME`  | The "public" bucket name.  |
+| `MODULE_SITE_BUCKET_DATASET_RELEASE_NAME` | ... |
+
+Override:
+
+| Variable | Description |
+| :------- | :---------- |
+| `MODULE_SITE_BUCKET_PUBLIC_NAME_OVERRIDE` | ... |
+
+
+
+## Filepaths & Filenames
+
+### Miscellaneous Files
+
+| Variable | Description | File Type |
+| :------- | :---------- | :-------- |
+| `BAM_BAI_PREFIX` | 
+| `BAM_BAI_DOWNLOAD_SCRIPT_NAME` | 
+| `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown |
+
+
+### FASTA Files
+
+| Variable | Description | File Type |
+| :------- | :---------- | :-------- |
+| `FASTA_FILENAME_TEMPLATE` | 
+| `FASTA_EXTENSION_FILE`    | 
+| `FASTA_EXTENSION_INDEX`   | 
+
+
+### SQL Table Source Files
+
+Files used primarily to build the SQL database tables.
+
+| Variable | Description | File Type |
+| :------- | :---------- | :-------- |
+| `GENE_GTF_FILENAME`  | ... | Zipped GTF (`.gtf.gz`)  |
+| `GENE_GFF_FILENAME`  | ... | Zipped GFF (`.gff3.gz`) |
+| `GENE_IDS_FILENAME`  | ... | Zipped Text (`.txt.gz`) |
+| `SVA_CSVGZ_FILENAME` | ... | Zipped CSV (`.csv.gz`)  |
+
+
+## Misc
+
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_SITE_PASSWORD_PROTECTED`                | Whether to request a password to access the site at all. Relevant for QA site. | boolean |
+| `MODULE_SITE_CART_COOKIE_NAME`                  | Name for the cookie to use to store the user's cart, if they are requesting strains. | string |
+| `MODULE_SITE_CART_COOKIE_AGE_SECONDS`           | Timeout until the cart cookie expires, in seconds. | int |
+| `MODULE_SITE_PASSWORD_RESET_EXPIRATION_SECONDS` | Timeout until a "password reset" link expires, in seconds. | int |
+| `USER_OWNED_ENTITY_CACHE_AGE_SECONDS`           | Timeout for the local cache of User entities, specifically when loading entities that are owned by users. Makes big queries where many objects have the same users much more efficient (e.g. pulling up all of a user's generated reports). | int |
+
+
+
+# Containerized Tool Variables
+
+...
+
