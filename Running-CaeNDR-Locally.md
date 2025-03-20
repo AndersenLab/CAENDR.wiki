@@ -13,12 +13,27 @@ There are a few components of the site you might want / need to run:
 | Other Modules  | VSCode | Other independent modules involved in the CaeNDR project. | [Read more](#other-modules) |
 
 
+## Important Notes (Please Read, I promise it's quick)
+- For the site to work locally, you MUST have done all of the following:
+  - Have the database proxy running
+  - Have the two required env vars defined in whichever terminal is running the site
+  - Be logged in with GCP
+- When you're done running locally, we recommend you stop the database proxy. Instructions are below.
+
+
+<br/>
+
+
 # Environment Variables
+
+The following two environment variables must be set to run the site locally:
 
 | Variable | Description | Sample Value(s) |
 | --- | --- | --- |
 | `GOOGLE_APPLICATION_CREDENTIALS` | Path to the GCP service account JSON file; see (here). | `~/.gcp/{ NAME_OF_FILE }.json` |
 | `ENV` | The GCP environment to run the project relative to. | `development`, `qa`, `main` |
+
+Note: Make sure they're defined in the terminal / thread / etc you're using to run the site.  It's very easy to pop open a new window, switch over to VSCode, etc. and forget that you haven't defined them in the new thread yet. (I say this because I've done it. Many times.)
 
 
 ## Setting Environment Variables
@@ -31,35 +46,45 @@ export ENV=development
 
 You may need to do this for each window for multiple apps.
 
+<br/>
 
 
 # Database Proxy (Docker)
 
+The database proxy serves as your local connection to the GCP SQL databases that hold the bulk of CaeNDR's scientific data - both lab data (worm identities, etc) and app data (user identities, etc).  It must be running in order for the local site to work.
+
+NOTE: Once you're done working on the local site, we recommend stopping the proxy.  (Your PC probably won't explode if you don't, but it is best practice.)
+
+
 ## Starting the Database Proxy
 
-Before starting the proxy, make sure to set the environment variables. (link)
+1.  Before starting the proxy, make sure to set the environment variables, as outlined above. ([link](#environment-variables))
 
-Open one terminal window and run:
-```
-cd src/modules/site
-make clean
-make configure
-make cloud-sql-proxy-start
-```
+2.  Open one terminal window and navigate to the `site` module.  (For historical reasons, you do have to use `site`, not `site-v2`.)
+    ```
+    cd src/modules/site
+    ```
 
-Check that the cloud-sql-proxy docker container is running:
-```
-$ docker ps
-```
+3.  Use `make` to set up the directory and start the proxy.
+    ```
+    make clean
+    make configure
+    make cloud-sql-proxy-start
+    ```
 
-Expected Result:
-```
-CONTAINER ID   IMAGE                                            COMMAND                  CREATED       STATUS        PORTS                    NAMES
-9413d4f448f0   gcr.io/cloudsql-docker/gce-proxy:1.28.1-alpine   "/cloud_sql_proxy -i…"   3 weeks ago   Up 23 hours   0.0.0.0:5432->5432/tcp   caendr-cloud-sql-proxy-1
-```
-Please note that the CONTAINER_ID will be different on your machine. 
+4.  Check that the cloud-sql-proxy docker container is running:
+    ```
+    docker ps
+    ```
 
-Keep this docker container running while running the site below.
+    The result should look something like the following:
+    ```
+    CONTAINER ID   IMAGE                                            COMMAND                  CREATED       STATUS        PORTS                    NAMES
+    9413d4f448f0   gcr.io/cloudsql-docker/gce-proxy:1.28.1-alpine   "/cloud_sql_proxy -i…"   3 weeks ago   Up 23 hours   0.0.0.0:5432->5432/tcp   caendr-cloud-sql-proxy-1
+    ```
+    Please note that most of these values, in particular the `CONTAINER_ID`, will be different on your machine. (Also, you may have other Docker containers running on your machine - we're specifically checking for the `caendr-cloud-sql-proxy` container.)
+
+5.  Keep this docker container running while running the site below.
 
 
 
