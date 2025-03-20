@@ -6,9 +6,9 @@ Tokens are changing values that may be used in strings.  They are typically used
 | :---- | :---------- | :----- |
 | `SPECIES` | The relevant *Caenorhabditis* species for a given dataset or operation. The (unofficial) format is genus initial + underscore + species name -- in our case, this means all valid values begin with `c_`. | `c_elegans`, `c_briggsae`, `c_tropicalis` |
 | `RELEASE` | The CaeNDR release that a data file was released in. New values added when new dataset releases are created. | "YYYYMMDD" format |
-| `PRJ`     | ... | ... |
-| `WB`      | ... | ... |
-| `SVA`     | ... | ... |
-| `STRAIN`  | ... | ... |
+| `PRJ`     | WormBase project number associated with a dataset or release. Pulled from WormBase. May not be relevant going forward, with new CaeNDR release format. | `PRJNA13758`, etc. |
+| `WB`      | WormBase version associated with a dataset or release. Pulled from WormBase. May not be relevant going forward, with new CaeNDR release format. | `WS276`, etc. |
+| `SVA`     | The CaeNDR release to use for the Strain Variant Annotation table & tool. This has the same format (and possible values?) as the `RELEASE` token, but is kept separate because this tool may lag behind the most recent CaeNDR release - i.e. the `SVA` release and the "main" release may be different. | "YYYYMMDD" format, same as `RELEASE` |
+| `STRAIN`  | An identifier for a specific strain. Mostly relevant for the Genome Browser tool's IGV Browser element, which needs to pull files for specific strains. | ... |
 | `GENOME`  | ... | ... |
 | `USER_ID` | ... | ... |
