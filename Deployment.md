@@ -42,9 +42,45 @@ This section describes how to compile your changed code and upload it to GCP, wh
 
 ## Deploying a Published Image
 
-### Old Method (DEPRECATED)
+Currently, the published site image(s) are deployed via Google Cloud Run.  They used to be deployed from the command line to App Engine, using Terraform, but this has been deprecated.  A section on the App Engine process is retained here for the sake of completeness, but it should NOT be used.
 
-5. Deploy new app version:
+
+### Deploying Manually with Google Cloud Run
+
+1.  Push any new images that need to be deployed, as [described above](#publishing-a-new-version).
+
+2.  In a browser, navigate to [Google Cloud Run](https://console.cloud.google.com/run) in the GCP console.
+
+3.  Select the Service that you want to deploy.
+
+4.  Click "Edit & deploy new revision".
+
+5.  Under "Edit Container", select the image that you deployed in step (1).  Personally, I check:
+    * ...the image tag against the one I know I just deployed.
+    * ...the first few characters of the hash value against the terminal output from the deployment.
+    * Note: Double-check that you picked the right Service in step (3)!  (I've been burned by this once.)
+
+6.  Enter all relevant environment variables for the container under "Variables & Secrets".
+    * Note: If you've already deployed a version of this container, you can probably leave the existing values.
+    * Note: HOWEVER, IF you added or changed one or more environment variables in the `.env` files as part of your change, you MUST update them here!  (I've been burned by this, too.)
+    * Note: Our app / library requests secret values in the code, using a service account, so you don't need to explicitly expose any secret values here.
+
+7.  If desired, click to serve this revision immediately.
+
+8.  Click "Deploy".
+
+9.  Once the new site version is active, *check it in your browser!*
+
+
+### Deploying with Terraform & Google App Engine - Old Method (DEPRECATED)
+
+This is the old way we used to deploy the CaeNDR site.  It is only included here for completeness.
+
+1.  Push any new images that need to be deployed, as [described above](#publishing-a-new-version).
+
+2.  Set up a Terminal window with the required environment variables in the root directory, as [described above](#publishing-a-new-version).
+
+3.  Use `make` to deploy the new app version:
     ```bash
     make cloud-resource-deploy
     ```
