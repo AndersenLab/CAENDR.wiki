@@ -61,19 +61,19 @@ NOTE: Once you're done working on the local site, we recommend stopping the prox
 1.  Before starting the proxy, make sure to set the environment variables, as outlined above. ([link](#environment-variables))
 
 2.  Open one terminal window and navigate to the `site` module.  (For historical reasons, you do have to use `site`, not `site-v2`.)
-    ```
+    ```bash
     cd src/modules/site
     ```
 
 3.  Use `make` to set up the directory and start the proxy.
-    ```
+    ```bash
     make clean
     make configure
     make cloud-sql-proxy-start
     ```
 
 4.  Check that the cloud-sql-proxy docker container is running:
-    ```
+    ```bash
     docker ps
     ```
 
@@ -90,30 +90,34 @@ NOTE: Once you're done working on the local site, we recommend stopping the prox
 
 ## Stopping the Database Proxy
 
-Once you are done working on the site and no longer need the database, then close the connection:
+Once you are done working on the site and no longer need the database, we recommend you close the connection.
 
-```
-make cloud-sql-proxy-stop
-```
+1.  Run the stop command with `make`.
+    ```bash
+    make cloud-sql-proxy-stop
+    ```
 
-if this does not stop the container, do this: 
-```
-docker ps
-```
+2.  Check to make sure this stopped the container.  You can do this by e.g. checking for it in the list of running containers:
+    ```bash
+    docker ps
+    ```
+    If the container stopped, you should not see it listed.
 
-Expected Result:
-```
-CONTAINER ID   IMAGE                                            COMMAND                  CREATED          STATUS          PORTS                    NAMES
-75ef941c1e64   gcr.io/cloudsql-docker/gce-proxy:1.28.1-alpine   "/cloud_sql_proxy -i…"   29 minutes ago   Up 29 minutes   0.0.0.0:5432->5432/tcp   caendr-cloud-sql-proxy-1
-```
+3.  If this did not stop the container, you can kill it manually with Docker.  First, find the container ID (first column) in the output of the previous step, which should look something like:
+    ```
+    CONTAINER ID   IMAGE                                            COMMAND                  CREATED          STATUS          PORTS                    NAMES
+    75ef941c1e64   gcr.io/cloudsql-docker/gce-proxy:1.28.1-alpine   "/cloud_sql_proxy -i…"   29 minutes ago   Up 29 minutes   0.0.0.0:5432->5432/tcp   caendr-cloud-sql-proxy-1
+    ```
+    In this case, the container ID is `75ef941c1e64`, in the first column.
 
-Find the CONTAINER_ID (first column) and stop the container manually with:
-```
-$ docker kill 75ef941c1e64
-```
+4.  Stop the container manually, using the container ID. In our example, this looks like:
+    ```bash
+    docker kill 75ef941c1e64
+    ```
 
+5.  Check `docker ps` again as in step (2), to make sure the `kill` command worked.
 
-
+<br/>
 
 
 # Site Module
