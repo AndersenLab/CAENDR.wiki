@@ -122,9 +122,53 @@ Once you are done working on the site and no longer need the database, we recomm
 
 # Site Module
 
+To run the CaeNDR web app locally, we recommend using VSCode.  To install and set up, see [Getting Started](Getting-Started).
+
+## Running through Terminal -> VSCode
+
+1.  Make sure the Database Proxy is running ([see steps above](#database-proxy-docker)).
+
+2.  Open a new terminal window. (This will need to be a different window than the one created to run the database proxy.)
+
+3.  Set the required environment variables in this new terminal ([see steps above](#environment-variables)).
+
+4.  Navigate to the `site-v2` module.
+    ```
+    cd src/modules/site-v2
+    ```
+
+5.  Use `make` to configure your local copy.
+    ```
+    make configure
+    make dot-env
+    make venv
+    ```
+
+6.  Open Visual Studio Code from the terminal. Note that this will open the app at the root of the project, with the proper environment variables set.
+    ```
+    code ../../..
+    ```
+
+7.  From the DEBUG->List of options, select "Run Site-v2 (requires a local Postgres instance or cloud-sql-proxy)" and click "Play".
 
 
+## Running through VSCode Directly
 
+This version is a bit jankier, and we don't necessarily recommend it, but it does (usually) work, and it lets you go through VSCode directly.  The main problem with going through VSCode is setting the required environment variables -- if you open through Terminal, they're copied over to all threads spawned by VSCode, but if you open the app directly, they're not set.  Turns out though, you can splice them into the running command line...
+
+We don't necessarily recommend going this route if you can avoid it, but if you have VSCode open already and the environment variables are undefined, this will let you set them without closing & re-opening.
+
+1.  Make sure the Database Proxy is running ([see steps above](#database-proxy-docker)).
+
+2.  Open VSCode as normal, and open the root project folder.
+
+3.  From the DEBUG->List of options, select "Run Site-v2 (requires a local Postgres instance or cloud-sql-proxy)" and click "Play".  Once this spawns a new terminal, click "Stop".
+
+4.  Set the environment variables in the new VSCode terminal window that was spawned ([see steps above](#environment-variables)).
+
+5.  Click "Play" again.
+
+<br/>
 
 
 # Other Modules
@@ -152,23 +196,3 @@ Then switch to a different terminal prompt and change to the module's src direct
 ```bash
 make run
 ```
-
-
-
-***
-
-
-
-## To make changes to the NEW site-v2 templates*
-Open a second terminal window 
-```
-export GOOGLE_APPLICATION_CREDENTIALS=~/.gcp/NAME_OF_THE_SERVICE_ACCOUNT_FILE.json
-export ENV=development
-cd src/modules/site-v2
-make configure
-make dot-env
-make venv
-code ../../..
-```
-
-The last command will open Visual Studio Code at the root of the project. From the DEBUG->List of options, select "Run Site-v2 (requires a local Postgres instance or cloud-sql-proxy)" and click "Play'.
