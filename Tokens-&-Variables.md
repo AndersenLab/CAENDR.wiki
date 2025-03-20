@@ -7,7 +7,7 @@ For example, some filepaths may be given in the format:
 ... /{ SPECIES }/{ RELEASE }/sample_file_name-{ SPECIES }-{ RELEASE }.txt
 ```
 
-If we wanted to use the version of this file associated with **C. elegans** from the (made-up) CaeNDR release on Jan 1, 2000, we would look for the file:
+If we wanted to use the version of this file associated with *C. elegans* from the (made-up) CaeNDR release on Jan 1, 2000, we would look for the file:
 ```
 ... /c_elegans/20000101/sample_file_name-c_elegans-20000101.txt
 ```
