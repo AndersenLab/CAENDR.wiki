@@ -66,19 +66,50 @@ Nemascan requires species data to be manually uploaded to cloud storage to make 
 
 ## SQL Database Source Files
 
+This section describes the data sources required for each of the SQL database tables.  For more information on these tables, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).
+
+
+### Strains
+
+The strains table is built from species-specific Google Sheet documents.  The document IDs are specified with the GCP secret values:
+```
+ANDERSEN_LAB_STRAIN_SHEET_{ SPECIES }
+```
+
+For more information on linking to these Google Sheets, see the section [Lab Strain Data](#lab-strain-data).  For more information on how this table is used and how to (re)build it, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).
+
+
+### Wormbase Genes
+
+The wormbase gene & wormbase gene summary tables are linked, and built from the following files:
+
+| File | Table | Bucket | Path (Env Var) | Filename (Env Var) | File Type |
+| :--- | :---- | :----- | :------------- | :----------------- | :-------- |
+| Gene GFF | `wormbase_gene_summary`     | `DB_OPERATIONS` | `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | `GENE_GFF_FILENAME`  | Zipped GFF (`.gff3.gz`) |
+| Gene GTF | `wormbase_gene`             | `DB_OPERATIONS` | `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | `GENE_GTF_FILENAME`  | Zipped GTF (`.gtf.gz`)  |
+| Gene IDs | `wormbase_gene`             | `DB_OPERATIONS` | `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | `GENE_IDS_FILENAME`  | Zipped Text (`.txt.gz`) |
+
+For more information on configuring these filenames, consult the page [Tokens & Variables](Tokens-&-Variables#sql-table-source-files).
 
 
 ### Strain Variant Annotation
 
-The strain variant annotation data is built from a CSV file.  This file should be:
-  - versioned with the date of the release, having the format `YYYYMMDD`.  This is referred to with the token `{ RELEASE }`
-  - compressed with `gzip`
-  - uploaded to:
-    ```
-    { MODULE_DB_OPERATIONS_BUCKET_NAME }/strain_variant_annotation/{ SPECIES }/{ RELEASE }/WI.strain-annotation.bcsq.{ RELEASE }.csv.gz
-    ```
+The strain variant annotation data is built from a CSV file zipped with `gzip`:
+
+| File | Table | Bucket | Path (Env Var) | Filename (Env Var) | File Type |
+| :--- | :---- | :----- | :------------- | :----------------- | :-------- |
+| SVA CSV  | `strain_variant_annotation` | `DB_OPERATIONS` | `MODULE_DB_OPERATIONS_SVA_FILEPATH`     | `SVA_CSVGZ_FILENAME` | Zipped CSV (`.csv.gz`)  |
+
+For more information on configuring this filename, consult the page [Tokens & Variables](Tokens-&-Variables#sql-table-source-files).
+
+
+### Phenotype Database
+
+...
+
 
 <br/>
+
 
 ## Dataset Release Files
 
