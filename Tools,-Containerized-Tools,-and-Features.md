@@ -17,7 +17,7 @@ Most of the time, the only distinctions that really matter conceptually are "fro
 It is also helpful to refer to the "front-end tools" that are NOT "containerized tools" as "browser tools", since both are meant to let users browse genomic data (and were historically referred to as "browsers").
 
 
-| Tool Name | Tool Page? | Report? | Containerized? | Separate GitHub? |
+| Tool Name | Has Tool Page? | Generates Report? | Is Containerized? | Has Separate GitHub? |
 | --- | --- | --- | --- | --- |
 | Genome Browser                  | :white_check_mark: | - | - | - |
 | Variant Annotation              | :white_check_mark: | - | - | - |
