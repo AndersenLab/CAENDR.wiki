@@ -27,12 +27,12 @@ This section describes how to (re)build the different tables in the site's SQL d
 
 The following table lists the SQL table rebuild operations, with links to the data files required by each:
 
-| Database Operation | Tables | Required Files |
+| Database Operation Name | Tables | Required Files |
 | :--- | :--- | :--- |
 | "Rebuild strain table from google sheet" | `strains` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
 | "Rebuild wormbase gene table from external sources" | `wormbase_gene` & `wormbase_gene_summary` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
 | "Rebuild Strain Annotated Variant table from .csv.gz file" | `strain_annotated_variant` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
-| "Rebuild all Phenotype trait tables from database" | `phenotype_database`, `phenotype_metadata` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
+| "Rebuild all Phenotype trait tables from database" | `phenotype_db` & `phenotype_metadata` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
 | "Rebuild All Tables" | all tables listed above | |
 
 
