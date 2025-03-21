@@ -113,14 +113,28 @@ All(?) filepaths and filenames are handled as "tokenized strings", i.e. strings 
 
 ### SQL Table Source Files
 
-Files used primarily to build the SQL database tables.  These are all read as tokenized strings, in case the filenames need to change for species / release / etc, but as of March 2025, only the SVA_CSVGZ file actually uses any tokens.
+Files used primarily to build the SQL database tables.  These are all read as tokenized strings, in case the filenames need to change for species / release / etc, but as of March 2025, only the SVA_CSVGZ filename actually uses any tokens.
 
-| Variable | Description | File Type | Type |
-| :------- | :---------- | :-------- | :--- |
-| `GENE_GFF_FILENAME`  | Name of the file used to build the "Wormbase Gene Summary" table. Name only - path is set elsewhere. | Zipped GFF (`.gff3.gz`) | `string` (tokenized) |
-| `GENE_GTF_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped GTF (`.gtf.gz`)  | `string` (tokenized) |
-| `GENE_IDS_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped Text (`.txt.gz`) | `string` (tokenized) |
-| `SVA_CSVGZ_FILENAME` | Name of the file used to build the "Strain Variant Annotation" table. Name only - path is set elsewhere. | Zipped CSV (`.csv.gz`)  | `string` (tokenized) |
+Filepaths:
+
+| Variable | Description | Variable Type |
+| :------- | :---------- | :-------- |
+| `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | The filepath in the `DB_OPERATIONS` bucket containing gene files below. | `string` (tokenized) |
+| `MODULE_DB_OPERATIONS_SVA_FILEPATH` | The filepath in the `DB_OPERATIONS` bucket containing the SVA file below. | `string` (tokenized) |
+| `MODULE_DB_OPERATIONS_PHENOTYPE_FILEPATH` | deprecated? | `string` (tokenized) |
+| `MODULE_DB_OPERATIONS_TRAITFILE_PUBLIC_FILEPATH` | The path in the `DB_OPERATIONS` bucket containing the user-uploaded phenotype trait files. | `string` |
+
+Filenames:
+
+| Variable | Description | File Path | File Type | Type |
+| :------- | :---------- | :-------- | :-------- | :--- |
+| `GENE_GFF_FILENAME`  | Name of the file used to build the "Wormbase Gene Summary" table. | `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | Zipped GFF (`.gff3.gz`) | `string` (tokenized) |
+| `GENE_GTF_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. | `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | Zipped GTF (`.gtf.gz`)  | `string` (tokenized) |
+| `GENE_IDS_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. | `MODULE_DB_OPERATIONS_RELEASE_FILEPATH` | Zipped Text (`.txt.gz`) | `string` (tokenized) |
+| `SVA_CSVGZ_FILENAME` | Name of the file used to build the "Strain Variant Annotation" table. | `MODULE_DB_OPERATIONS_SVA_FILEPATH` | Zipped CSV (`.csv.gz`)  | `string` (tokenized) |
+
+For more information on how these files are used, please consult [SQL Database Source Files](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files).
+
 
 ### Miscellaneous Files
 
