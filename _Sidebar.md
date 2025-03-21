@@ -1,5 +1,6 @@
 Getting set up? Start here!
 - [Getting Started](Getting-Started)
+- [String Tokens & Environment Variables](Tokens-&-Variables)
 - [Running the Project Locally](Running-CaeNDR-Locally)
 - [Setting Up the Site](Setting-Up-the-Site)
 
