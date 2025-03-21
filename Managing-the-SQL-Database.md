@@ -29,11 +29,11 @@ The following table lists the SQL table rebuild operations, with links to the da
 
 | Database Operation | Tables | Required Files |
 | :--- | :--- | :--- |
-| "Rebuild strain table from google sheet" | `strains` | [link]() |
-| "Rebuild wormbase gene table from external sources" | `wormbase_gene` & `wormbase_gene_summary` | [link]() |
-| "Rebuild Strain Annotated Variant table from .csv.gz file" | `strain_annotated_variant` | [link]() |
-| "Rebuild all Phenotype trait tables from database" | `phenotype_database`, `phenotype_metadata` | [link]() |
-| "Rebuild All Tables" | all tables listed above | [link]() |
+| "Rebuild strain table from google sheet" | `strains` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
+| "Rebuild wormbase gene table from external sources" | `wormbase_gene` & `wormbase_gene_summary` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
+| "Rebuild Strain Annotated Variant table from .csv.gz file" | `strain_annotated_variant` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
+| "Rebuild all Phenotype trait tables from database" | `phenotype_database`, `phenotype_metadata` | [link](Setting-Up-the-Site-&-Data-Dependencies#sql-database-source-files) |
+| "Rebuild All Tables" | all tables listed above | |
 
 
 ## Steps to Build
