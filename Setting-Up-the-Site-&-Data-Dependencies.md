@@ -26,6 +26,7 @@ Setup tasks that can be performed with a running version of the site, local or p
 | --- | --- | --- |
 | Create a new user for yourself | You'll have some trouble using the site unless you do this one... | link |
 | Load containers | Pull the available tool container versions. Must be performed for tools to be usable. | link |
+| Build SQL tables | Build the SQL database tables required by the site. | [link](#build-sql-tables) |
 
 <br />
 
@@ -162,33 +163,9 @@ Before the containerized tools (Nemascan, Heritability, Indel Primer) can be use
 
 ## Build SQL Tables
 
-This section describes how to (re)build the different tables in the site's SQL database.
+Before you can use many of the site features, you must build the tables in the site's SQL database.  In particular, the `strains` table is used on many pages across the site.
 
-The following table lists the SQL table rebuild operations, with links to the data files required by each:
-
-| Database Operation | Tables | Required Files |
-| :--- | :--- | :--- |
-| "Rebuild strain table from google sheet" | `strains` | [link]() |
-| "Rebuild wormbase gene table from external sources" | `wormbase_gene` & `wormbase_gene_summary` | [link]() |
-| "Rebuild Strain Annotated Variant table from .csv.gz file" | `strain_annotated_variant` | [link]() |
-| "Rebuild all Phenotype trait tables from database" | `phenotype_database`, `phenotype_metadata` | [link]() |
-| "Rebuild All Tables" | all tables listed above | [link]() |
-
-
-To build (or rebuild) a site SQL table, perform the following steps:
-
-1.  Ensure that all require data files / sources exist for the table & species you want to rebuild.  Consult the table above for details.
-2.  Log in to the site as an admin user.  If you don't have an admin account, perform the steps [above](#create-a-new-user).
-3.  Navigate to the Admin portal. This can be accessed through the profile button in the top right-hand corner, or by navigating directly to the URL `/admin`.
-4.  Under the "Tool & Database Administration" section, navigate to "Perform Database Operations".
-5.  Click the "New Operation" button (right-hand side above the data table).
-6.  Select the database operation for the SQL table(s) you want to rebuild. Consult the table above for details.
-7.  Select all species you want to rebuild the table for.
-8.  Enter a quick note to identify this operation.
-9.  Click "Start". This will begin the operation, and redirect you to the table of operations.
-10. Monitor the new operation for a moment to ensure it is set to `RUNNING`.  If it enters an error state, you will need to debug before trying again.
-
-You can monitor the operations page for the operation to complete; you should(?) also receive an email notification when the operation completes.
+Consult the page [Managing the SQL Database](Managing-the-SQL-Database#building-sql-tables) for instructions on setting up these tables.  Note that this page references the [SQL Database Source Files](#sql-database-source-files) above.
 
 <br/>
 
