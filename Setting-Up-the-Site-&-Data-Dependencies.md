@@ -10,11 +10,11 @@ Data files that must be uploaded to GCP.
 
 | Name | Description | Bucket | Read More |
 | --- | --- | --- | --- |
-| Containerized Tool Data Files | Data files used by the CaeNDR tools, both on the site page and during tool operation. | multiple | link |
-| SQL Database Source Files | Large data files used to build the SQL tables, which in turn allow much more efficient querying of the data. | `DB` | link |
-| Dataset Release Files | Species-specific data files included in the periodic CaeNDR dataset releases. | `PUBLIC` | link |
-| Strain Photos | Pictures of where specific strains were collected. | `PHOTOS` | link |
-| BAM/BAI Files | Genome data files used in some tools & available for user download. | `PRIVATE` | link |
+| Containerized Tool Data Files | Data files used by the CaeNDR tools, both on the site page and during tool operation. | multiple | [link](#containerized-tool-data-files) |
+| SQL Database Source Files | Large data files used to build the SQL tables, which in turn allow much more efficient querying of the data. | `DB` | [link](#sql-database-source-files) |
+| Dataset Release Files | Species-specific data files included in the periodic CaeNDR dataset releases. | `PUBLIC` | [link](#dataset-release-files) |
+| Strain Photos | Pictures of where specific strains were collected. | `PHOTOS` | [link](#strain-photos) |
+| BAM/BAI Files | Genome data files used in some tools & available for user download. | `PRIVATE` | [link](#bambai-files) |
 
 <br />
 
@@ -24,8 +24,8 @@ Setup tasks that can be performed on a running version of the site, local or pub
 
 | Task | Notes | Read More |
 | --- | --- | --- |
-| Create a new user for yourself | You'll have some trouble using the site unless you do this one... | link |
-| Load containers | Pull the available tool container versions. Must be performed for tools to be usable. | link |
+| Create a new admin user | You'll have some trouble using the site unless you do this one... | [link](#create-a-new-admin-user) |
+| Load containers | Pull the available tool container versions. Must be performed for tools to be usable. | [link](#load-containers) |
 | Build SQL tables | Build the SQL database tables required by the site. | [link](#build-sql-tables) |
 
 <br />
@@ -178,7 +178,7 @@ For more information on buckets, see __.  For more information on the tokens & v
 
 This section outlines setup tasks that can be performed on a running version of the site, local or public.
 
-## Create a New User
+## Create a New Admin User
 
 To gain admin access to the site, you must first create a new user, then bump this user object to the admin role:
 
