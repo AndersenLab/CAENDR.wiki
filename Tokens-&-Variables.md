@@ -31,6 +31,12 @@ A few notes:
 - The `GENOME` token value is relevant when creating a new dataset release, and will appear on the Dataset Release page. It's mostly used to associate lab-internal versioning with CaeNDR release versioning.  It's possible for multiple releases to use the same `GENOME` value, if they're based on the same FASTA genome file.
 - The tokens `PRJ` and `WB` are holdovers from an older dataset versioning system, and don't appear to be very relevant going forward. It may be helpful to know what they meant, though, if dealing with old data.
 
+<br/>
+
+***
+
+<br/>
+
 
 # Site Environment Variables
 
@@ -38,6 +44,7 @@ This is NOT an extensive list of all environment variables required to use the s
 
 All environment variables here are directly read & used in the source code itself.
 
+<br/>
 
 ## Module Configuration
 
@@ -53,10 +60,13 @@ Note that the Image Thumbnail Generator module uses a slightly different format:
 | `MODULE_IMG_THUMB_GEN_SOURCE_PATH` | The path in GCP where images are held. | `string` |
 | `MODULE_IMG_THUMB_GEN_VERSION`     | The version tag to look for on the Docker container. (Same as above) | `string` |
 
+<br/>
+
 ## Containerized Tool Configuration
 
 See (tools section)
 
+<br/>
 
 ## GCP Bucket Names
 
@@ -77,7 +87,7 @@ Override:
 | :------- | :---------- | :--- |
 | `MODULE_SITE_BUCKET_PUBLIC_NAME_OVERRIDE` | ... | `string` |
 
-
+<br/>
 
 ## Filepaths & Filenames
 
@@ -119,6 +129,7 @@ Other files used to populate the site.
 | :------- | :---------- | :-------- | :--- |
 | `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown (`.md`) | `string` |
 
+<br/>
 
 ## URLs
 
@@ -135,6 +146,7 @@ Other files used to populate the site.
 | `MODULE_SITE_STRAIN_SUBMISSION_URL` | URL for Google Sheet tracking user-submitted strains. | `string` |
 | `SENTRY_URL` | The ingest URL with Sentry for tracking site bugs / errors. | `string` |
 
+<br/>
 
 ## Misc
 
@@ -146,12 +158,22 @@ Other files used to populate the site.
 | `MODULE_SITE_PASSWORD_RESET_EXPIRATION_SECONDS` | Timeout until a "password reset" link expires, in seconds. | `int` |
 | `USER_OWNED_ENTITY_CACHE_AGE_SECONDS`           | Timeout for the local cache of User entities, specifically when loading entities that are owned by users. Makes big queries where many objects have the same users much more efficient (e.g. pulling up all of a user's generated reports). | `int` |
 
+<br/>
+
+***
+
+<br/>
 
 
 # Containerized Tool Variables
 
 ...
 
+<br/>
+
+***
+
+<br/>
 
 
 # Google Cloud Platform Variables
