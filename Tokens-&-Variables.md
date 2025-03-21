@@ -98,11 +98,11 @@ All(?) filepaths and filenames are handled as "tokenized strings", i.e. strings 
 
 ### FASTA Files
 
-| Variable | Description | File Type |
+| Variable | Description | Variable Type |
 | :------- | :---------- | :-------- |
-| `FASTA_FILENAME_TEMPLATE` | 
-| `FASTA_EXTENSION_FILE`    | 
-| `FASTA_EXTENSION_INDEX`   | 
+| `FASTA_FILENAME_TEMPLATE` | Name of the FASTA file for a given species & release, NOT including the file extension. This is because the full file and the index file share the same name. | string (tokenized) |
+| `FASTA_EXTENSION_FILE`    | The filename extension for the full FASTA file. Typically `.fa`. | string |
+| `FASTA_EXTENSION_INDEX`   | The filename extension for the FASTA index file. Typically `.fa.fai`. Note - NOT appended to the plain file extension, so they can be different. | string |
 
 
 ### SQL Table Source Files
