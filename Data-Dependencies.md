@@ -2,12 +2,6 @@
 
 This page outlines all the internal & external data dependencies for the CaeNDR site.
 
-<br />
-
-## Data Sources
-
-Data files that must be uploaded to GCP.
-
 | Name | Description | Bucket | Read More |
 | --- | --- | --- | --- |
 | Containerized Tool Data Files | Data files used by the CaeNDR tools, both on the site page and during tool operation. | multiple | [link](#containerized-tool-data-files) |
@@ -18,19 +12,15 @@ Data files that must be uploaded to GCP.
 
 <br />
 
+
 ***
 
 <br/>
 
 
+# Containerized Tool Data Files
 
-# Data Sources
-
-This section outlines internal data sources (i.e. uploaded to GCP) that are required for CaeNDR functionality.
-
-## Containerized Tool Data Files
-
-### Nemascan
+## Nemascan
 
 Nemascan requires species data to be manually uploaded to cloud storage to make it accessible to the pipeline:
 
@@ -39,12 +29,19 @@ Nemascan requires species data to be manually uploaded to cloud storage to make 
 <br/>
 
 
-## SQL Database Source Files
+***
+
+<br/>
+
+
+# SQL Database Source Files
 
 This section describes the data sources required for each of the SQL database tables.  For more information on these tables, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).
 
+<br/>
 
-### Strains
+
+## Strains
 
 The strains table is built from species-specific Google Sheet documents.  The document IDs are specified with the GCP secret values:
 ```
@@ -53,8 +50,10 @@ ANDERSEN_LAB_STRAIN_SHEET_{ SPECIES }
 
 For more information on linking to these Google Sheets, see the section [Lab Strain Data](#lab-strain-data).  For more information on how this table is used and how to (re)build it, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).
 
+<br/>
 
-### Wormbase Genes
+
+## Wormbase Genes
 
 The wormbase gene & wormbase gene summary tables are linked, and built from the following files:
 
@@ -66,8 +65,10 @@ The wormbase gene & wormbase gene summary tables are linked, and built from the 
 
 For more information on configuring these filenames, consult the page [Tokens & Variables](Tokens-&-Variables#sql-table-source-files).
 
+<br/>
 
-### Strain Variant Annotation
+
+## Strain Variant Annotation
 
 The strain variant annotation data is built from a CSV file zipped with `gzip`:
 
@@ -77,8 +78,10 @@ The strain variant annotation data is built from a CSV file zipped with `gzip`:
 
 For more information on configuring this filename, consult the page [Tokens & Variables](Tokens-&-Variables#sql-table-source-files).
 
+<br/>
 
-### Phenotype Database
+
+## Phenotype Database
 
 The phenotype database table is build from two sources:
 
@@ -88,11 +91,15 @@ The phenotype database table is build from two sources:
 
 For more information on configuring the trait file path, consult the page [Tokens & Variables](Tokens-&-Variables#sql-table-source-files).
 
+<br/>
+
+
+***
 
 <br/>
 
 
-## Dataset Release Files
+# Dataset Release Files
 
 To add a Dataset Release to the site through the Admin panel, you will first have to upload the release files to:
 ```
@@ -104,7 +111,14 @@ Originally, the uploaded `{RELEASE}` folder was required to use the file and dir
 <br/>
 
 
-## Strain Photos
+***
+
+<br/>
+
+
+# Strain Photos
+
+## Uploading Photos
 
 Strain photos should be uploaded to the `PHOTOS` bucket under the appropriate species folder, and named using the format `{ STRAIN }.jpg`.  If there are multiple photos of one strain, subsequent photos may be named `{ STRAIN }_2.jpg`, `{ STRAIN }_3.jpg`, etc.  The full filename template is:
 
@@ -120,6 +134,13 @@ For example, if you want to upload two photos of the (fictional) *C. elegans* st
 | Picture 1 | `PHOTOS` | `c_elegans/ABC1234.jpg` |
 | Picture 2 | `PHOTOS` | `c_elegans/ABC1234_2.jpg` |
 
+For more information on the tokens & variables in these path names, see the [Tokens & Variables](Tokens-&-Variables) page.
+
+<br/>
+
+
+## Auto-Generated Thumbnail Photos
+
 When a photo is uploaded to this bucket, the `img_thumb_gen` module will automatically create a thumbnail version of this photo, with the suffix `.thumb` added before the file extension.  Using the above example, `img_thumb_gen` should create the following additional files for you:
 
 | Name | Bucket | Filepath |
@@ -127,12 +148,17 @@ When a photo is uploaded to this bucket, the `img_thumb_gen` module will automat
 | Picture 1 Thumbnail | `PHOTOS` | `c_elegans/ABC1234.thumb.jpg` |
 | Picture 2 Thumbnail | `PHOTOS` | `c_elegans/ABC1234_2.thumb.jpg` |
 
-For more information on buckets, see __.  For more information on the tokens & variables in these path names, see the [Tokens & Variables](Tokens-&-Variables) page.
+For more information on buckets, see __.
 
 <br/>
 
 
-## BAM/BAI Files
+***
+
+<br/>
+
+
+# BAM/BAI Files
 
 BAM and BAI files are stored in:
 
