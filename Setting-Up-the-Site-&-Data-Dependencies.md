@@ -2,6 +2,46 @@
 
 This page outlines how to set up the site, including all the external data dependencies.
 
+<br />
+
+## Data Sources
+
+Data files that must be uploaded to GCP.
+
+| Name | Description | Bucket | Read More |
+| --- | --- | --- | --- |
+| Tool Data Files | Data files used by the CaeNDR tools, both on the site page and during tool operation. | multiple | link |
+| SQL Database Source Files | Large data files used to build the SQL tables, which in turn allow much more efficient querying of the data. | `DB` | link |
+| Dataset Release Files | Species-specific data files included in the periodic CaeNDR dataset releases. | `PUBLIC` | link |
+| Strain Photos | Pictures of where specific strains were collected. | `PHOTOS` | link |
+| BAM/BAI Files | Genome data files used in some tools & available for user download. | `PRIVATE` | link |
+
+<br />
+
+## Configuring the Site
+
+Setup tasks that can be performed with a running version of the site, local or public.
+
+| Task | Notes | Read More |
+| --- | --- | --- |
+| Create a new user for yourself | You'll have some trouble using the site unless you do this one... | link |
+| Load containers | Pull the available tool container versions. Must be performed for tools to be usable. | link |
+
+<br />
+
+## Configuring External Services
+
+| Service | Notes | Read More |
+| --- | --- | --- |
+| Google Sheets    | Tracking strain orders, lab strains, etc. | link |
+| Google Analytics | Monitoring site usage. | link |
+| Sentry           | Monitoring service to track errors, crashes, etc. | link |
+
+
+
+
+
+
 <br/>
 
 ***
