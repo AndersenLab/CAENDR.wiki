@@ -120,6 +120,22 @@ Other files used to populate the site.
 | `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown (`.md`) | `string` |
 
 
+## URLs
+
+### Project-Internal URLs
+
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_SITE_HOST` | The root URL that the CaeNDR site should be hosted on. | `string` |
+
+### Project-External URLs
+
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_SITE_STRAIN_SUBMISSION_URL` | URL for Google Sheet tracking user-submitted strains. | `string` |
+| `SENTRY_URL` | The ingest URL with Sentry for tracking site bugs / errors. | `string` |
+
+
 ## Misc
 
 | Variable | Description | Type |
