@@ -181,11 +181,19 @@ Consult the page [Managing the SQL Database](Managing-the-SQL-Database#building-
 
 ### Strain Orders
 
-To allow the website to write to the google sheet where orders are recorded, you must add the Google Sheets service account as an editor for the sheet specified by the environment variable `ANDERSEN_LAB_ORDER_SHEET`.  The service account will be constructed from the following environment variables:
+To allow the website to write to the Google Sheet where orders are recorded, you must add the Google Sheets service account as an editor for the sheet specified by the environment variable `ANDERSEN_LAB_ORDER_SHEET`.  The service account will be constructed from the following environment variables:
 ```
 { GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME }@{ GOOGLE_CLOUD_PROJECT_ID }.iam.gserviceaccount.com
 ```
 For more information on these variables, see the [Tokens & Variables](Tokens-&-Variables) page.
+
+### Lab Strain Data
+
+The lab collection data for each strain are also hosted in species-specific Google Sheet documents.  The document IDs are specified with the GCP secret values:
+```
+ANDERSEN_LAB_STRAIN_SHEET_{ SPECIES }
+```
+The data in these sheets is compiled into the `strains` SQL table.  For more information on loading this data, see the [SQL Database Source Files](#sql-database-source-files) section above.  For more information on how this table is used and how to (re)build it, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).
 
 <br/>
 
