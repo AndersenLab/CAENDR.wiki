@@ -20,7 +20,7 @@ Data files that must be uploaded to GCP.
 
 ## Configuring the Site
 
-Setup tasks that can be performed with a running version of the site, local or public.
+Setup tasks that can be performed on a running version of the site, local or public.
 
 | Task | Notes | Read More |
 | --- | --- | --- |
@@ -31,6 +31,8 @@ Setup tasks that can be performed with a running version of the site, local or p
 <br />
 
 ## Configuring External Services
+
+External (non-GCP) data sources & service integrations.
 
 | Service | Notes | Read More |
 | --- | --- | --- |
@@ -137,6 +139,8 @@ For more information on buckets, see __.  For more information on the tokens & v
 
 # Configuring the Site
 
+This section outlines setup tasks that can be performed on a running version of the site, local or public.
+
 ## Create a New User
 
 To gain admin access to the site, you must first create a new user, then bump this user object to the admin role:
@@ -176,6 +180,11 @@ Consult the page [Managing the SQL Database](Managing-the-SQL-Database#building-
 
 
 # Configuring External Services
+
+This section outlines external data sources & service integrations (i.e. separate from GCP) that are involved in CaeNDR functionality.
+
+<br/>
+
 
 ##  Google Sheets
 
