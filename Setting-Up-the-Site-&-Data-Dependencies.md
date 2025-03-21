@@ -10,7 +10,7 @@ Data files that must be uploaded to GCP.
 
 | Name | Description | Bucket | Read More |
 | --- | --- | --- | --- |
-| Tool Data Files | Data files used by the CaeNDR tools, both on the site page and during tool operation. | multiple | link |
+| Containerized Tool Data Files | Data files used by the CaeNDR tools, both on the site page and during tool operation. | multiple | link |
 | SQL Database Source Files | Large data files used to build the SQL tables, which in turn allow much more efficient querying of the data. | `DB` | link |
 | Dataset Release Files | Species-specific data files included in the periodic CaeNDR dataset releases. | `PUBLIC` | link |
 | Strain Photos | Pictures of where specific strains were collected. | `PHOTOS` | link |
@@ -33,13 +33,9 @@ Setup tasks that can be performed with a running version of the site, local or p
 
 | Service | Notes | Read More |
 | --- | --- | --- |
-| Google Sheets    | Tracking strain orders, lab strains, etc. | link |
-| Google Analytics | Monitoring site usage. | link |
-| Sentry           | Monitoring service to track errors, crashes, etc. | link |
-
-
-
-
+| Google Sheets    | Tracking strain orders, lab strains, etc. | [link](#google-sheets) |
+| Google Analytics | Monitoring site usage. | [link](#google-analytics) |
+| Sentry           | Monitoring service to track errors, crashes, etc. | [link](#sentry) |
 
 
 <br/>
@@ -49,25 +45,14 @@ Setup tasks that can be performed with a running version of the site, local or p
 <br/>
 
 
-# Initial Setup
 
-Create a new user and log in to the site. Once the account has been created, you can manually promote it to admin by editing the `user` entity in Google Cloud Datastore.
+# Data Sources
 
-<br/>
+This section outlines internal data sources (i.e. uploaded to GCP) that are required for CaeNDR functionality.
 
-***
+## Containerized Tool Data Files
 
-<br/>
-
-# Containerized Tool Dependencies
-
-## Containerized Tools (Nemascan, Heritability, Indel Primer)
-
-Before these tools can be used for the first time, the available container versions must be loaded from docker hub. Visiting the 'Tool Versions' page in the 'Admin' portal will import this data automatically:
-
-`Admin -> Tool Versions`
-
-## Nemascan
+### Nemascan
 
 Nemascan requires species data to be manually uploaded to cloud storage to make it accessible to the pipeline:
 
@@ -75,26 +60,8 @@ Nemascan requires species data to be manually uploaded to cloud storage to make 
 
 <br/>
 
-***
 
-<br/>
-
-# Data Dependencies
-
-This section outlines external data sources that are required for CaeNDR functionality.
-
-<br/>
-
-##  Strain Orders Google Sheet
-
-To allow the website to write to the google sheet where orders are recorded, you must add the Google Sheets service account as an editor for the sheet specified by the environment variable `ANDERSEN_LAB_ORDER_SHEET`.  The service account will be constructed from the following environment variables:
-```
-{ GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME }@{ GOOGLE_CLOUD_PROJECT_ID }.iam.gserviceaccount.com
-```
-
-<br/>
-
-## SQL Database
+## SQL Database Source Files
 
 These steps describe how to add data to the strain sheet, load it into the site database, then load the strain data, wormbase gene information, and strain variant annotation data into the site's SQL database:
 
@@ -105,7 +72,7 @@ These steps describe how to add data to the strain sheet, load it into the site 
 
 <br/>
 
-## Strain Variant Annotation
+### Strain Variant Annotation
 
 The strain variant annotation data is built from a CSV file.  This file should be:
   - versioned with the date of the release, having the format `YYYYMMDD`.  This is referred to with the token `{ RELEASE }`
@@ -117,7 +84,7 @@ The strain variant annotation data is built from a CSV file.  This file should b
 
 <br/>
 
-## Release Files
+## Dataset Release Files
 
 To add a Dataset Release to the site through the Admin panel, you will first have to upload the release files to:
 
@@ -148,9 +115,50 @@ BAM and BAI files are stored in:
 
 <br/>
 
-# Miscellaneous Service Dependencies
+# Configuring the Site
+
+## Create a New User
+
+Create a new user and log in to the site. Once the account has been created, you can manually promote it to admin by editing the `user` entity in Google Cloud Datastore.
+
+
+## Load Containers
+
+(Nemascan, Heritability, Indel Primer)
+
+Before these tools can be used for the first time, the available container versions must be loaded from docker hub. Visiting the 'Tool Versions' page in the 'Admin' portal will import this data automatically:
+
+`Admin -> Tool Versions`
+
+
+<br/>
+
+***
+
+<br/>
+
+
+# Configuring External Services
+
+##  Google Sheets
+
+### Strain Orders
+
+To allow the website to write to the google sheet where orders are recorded, you must add the Google Sheets service account as an editor for the sheet specified by the environment variable `ANDERSEN_LAB_ORDER_SHEET`.  The service account will be constructed from the following environment variables:
+```
+{ GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME }@{ GOOGLE_CLOUD_PROJECT_ID }.iam.gserviceaccount.com
+```
+
+<br/>
+
 
 ## Google Analytics
 
 You must also add the google analytics service account user to the Google Analytics account to view the 'about/statistics' page:
 {GOOGLE_ANALYTICS_SERVICE_ACCOUNT_NAME}@{GOOGLE_CLOUD_PROJECT_ID}.iam.gserviceaccount.com
+
+<br/>
+
+## Sentry
+
+...
