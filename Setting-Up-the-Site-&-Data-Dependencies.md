@@ -105,7 +105,13 @@ For more information on configuring this filename, consult the page [Tokens & Va
 
 ### Phenotype Database
 
-...
+The phenotype database table is build from two sources:
+
+- The `trait_file` datastore entities, recording trait files uploaded (a) by the Andersen Lab or (b) by public CaeNDR users. These can be found under GCP Datastore Studio by querying for the kind `trait_file`.
+
+- The individual CSV trait files in the database.  These are contained in the `DB_OPERATIONS` bucket, in the filepath specified by the `MODULE_DB_OPERATIONS_TRAITFILE_PUBLIC_FILEPATH` environment variable.
+
+For more information on configuring the trait file path, consult the page [Tokens & Variables](Tokens-&-Variables#sql-table-source-files).
 
 
 <br/>
