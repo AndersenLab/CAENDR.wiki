@@ -94,11 +94,31 @@ using the file and directory structure described in the [AndersenLab dry guide](
 
 <br/>
 
+
 ## Strain Photos
 
-Strain photos should be named using the format `<strain>.jpg` and uploaded to a bucket where the img_thumb_gen module will automatically create thumbnails with the format `<strain>.thumb.jpeg`:
+Strain photos should be uploaded to the `PHOTOS` bucket under the appropriate species folder, and named using the format `{ STRAIN }.jpg`.  If there are multiple photos of one strain, subsequent photos may be named `{ STRAIN }_2.jpg`, `{ STRAIN }_3.jpg`, etc.  The full filename template is:
 
-`${MODULE_SITE_BUCKET_PHOTOS_NAME}/c_elegans/<strain>.jpg` -> `${MODULE_SITE_BUCKET_PHOTOS_NAME}/c_elegans/<strain>.thumb.jpg`
+| Name | Bucket | Filepath |
+| :--- | :----- | :------- |
+| First Photo | `PHOTOS` | `{ SPECIES }/{ STRAIN }.jpg` |
+| Subsequent Photos | `PHOTOS` | `{ SPECIES }/{ STRAIN }_N.jpg` |
+
+For example, if you want to upload two photos of the (fictional) *C. elegans* strain "ABC1234", then you would upload them as:
+
+| Name | Bucket | Filepath |
+| :--- | :----- | :------- |
+| Picture 1 | `PHOTOS` | `c_elegans/ABC1234.jpg` |
+| Picture 2 | `PHOTOS` | `c_elegans/ABC1234_2.jpg` |
+
+When a photo is uploaded to this bucket, the `img_thumb_gen` module will automatically create a thumbnail version of this photo, with the suffix `.thumb` added before the file extension.  Using the above example, `img_thumb_gen` should create the following additional files for you:
+
+| Name | Bucket | Filepath |
+| :--- | :----- | :------- |
+| Picture 1 Thumbnail | `PHOTOS` | `c_elegans/ABC1234.thumb.jpg` |
+| Picture 2 Thumbnail | `PHOTOS` | `c_elegans/ABC1234_2.thumb.jpg` |
+
+For more information on buckets, see __.  For more information on the tokens & variables in these path names, see the [Tokens & Variables](Tokens-&-Variables) page.
 
 <br/>
 
@@ -134,11 +154,12 @@ To gain admin access to the site, you must first create a new user, then bump th
 
 ## Load Containers
 
-(Nemascan, Heritability, Indel Primer)
+Before the containerized tools (Nemascan, Heritability, Indel Primer) can be used for the first time, the available container versions must be loaded from docker hub. Visiting the 'Tool Versions' page in the 'Admin' portal will import this data automatically:
 
-Before these tools can be used for the first time, the available container versions must be loaded from docker hub. Visiting the 'Tool Versions' page in the 'Admin' portal will import this data automatically:
-
-`Admin -> Tool Versions`
+1.  Log in to the site as an admin user.  If you don't have an admin account, perform the steps [above](#create-a-new-user).
+2.  Navigate to the Admin portal. This can be accessed through the profile button in the top right-hand corner, or by navigating directly to the URL `/admin`.
+3.  Under the "Tool & Database Administration" section, navigate to "Manage Tool Containers".  (This might also be titled "Tool Container Versions", or even just "Tool Versions".)
+4.  The container versions will be imported automatically on page load.  Double-check the table values to confirm the tool sources, versions, etc.
 
 
 <br/>
