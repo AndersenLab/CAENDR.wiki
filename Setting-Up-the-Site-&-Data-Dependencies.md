@@ -102,12 +102,17 @@ Strain photos should be named using the format `<strain>.jpg` and uploaded to a 
 
 <br/>
 
+
 ## BAM/BAI Files
 
 BAM and BAI files are stored in:
 
-`${MODULE_SITE_BUCKET_PRIVATE_NAME}/bam/c_elegans/<strain>.bam`
-`${MODULE_SITE_BUCKET_PRIVATE_NAME}/bam/c_elegans/<strain>.bam.bai`
+| File Type | Bucket | Path |
+| :-- | :-- | :-- |
+| BAM | `MODULE_SITE_BUCKET_PRIVATE_NAME` | `bam/{ SPECIES }/{ STRAIN }.bam` |
+| BAI | `MODULE_SITE_BUCKET_PRIVATE_NAME` | `bam/{ SPECIES }/{ STRAIN }.bam.bai` |
+
+For more information on buckets, see __.  For more information on the tokens & variables in these path names, see the [Tokens & Variables](Tokens-&-Variables) page.
 
 <br/>
 
@@ -119,7 +124,12 @@ BAM and BAI files are stored in:
 
 ## Create a New User
 
-Create a new user and log in to the site. Once the account has been created, you can manually promote it to admin by editing the `user` entity in Google Cloud Datastore.
+To gain admin access to the site, you must first create a new user, then bump this user object to the admin role:
+
+1.  Create a new user by logging in to the site.
+2.  Once the account has been created, navigate to Google Cloud Datastore and select the correct database.
+3.  Query by the kind `user` and locate the entity you just created. NOTE: Make sure you've got the right user!
+4.  Manually edit this `user` entity to promote your new account to the admin role.  This can be accomplished by adding `"admin"` to the `roles` field list.
 
 
 ## Load Containers
@@ -148,16 +158,22 @@ To allow the website to write to the google sheet where orders are recorded, you
 ```
 { GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME }@{ GOOGLE_CLOUD_PROJECT_ID }.iam.gserviceaccount.com
 ```
+For more information on these variables, see the [Tokens & Variables](Tokens-&-Variables) page.
 
 <br/>
 
 
 ## Google Analytics
 
-You must also add the google analytics service account user to the Google Analytics account to view the 'about/statistics' page:
-{GOOGLE_ANALYTICS_SERVICE_ACCOUNT_NAME}@{GOOGLE_CLOUD_PROJECT_ID}.iam.gserviceaccount.com
+To view the `about/statistics` page, you must add the Google Analytics service account user to the Google Analytics account:
+```
+{ GOOGLE_ANALYTICS_SERVICE_ACCOUNT_NAME }@{ GOOGLE_CLOUD_PROJECT_ID }.iam.gserviceaccount.com
+```
+
+For more information on these variables, see the [Tokens & Variables](Tokens-&-Variables) page.
 
 <br/>
+
 
 ## Sentry
 
