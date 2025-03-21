@@ -58,11 +58,6 @@ Note that the Image Thumbnail Generator module uses a slightly different format:
 See (tools section)
 
 
-## GCloud Variables
-
-See (GCloud docs)
-
-
 ## GCP Bucket Names
 
 See (buckets page?)
@@ -140,4 +135,46 @@ Other files used to populate the site.
 # Containerized Tool Variables
 
 ...
+
+
+
+# Google Cloud Platform Variables
+
+Variables used to configure GCP access. See GCP docs for details.
+
+### GCP Project Configuration
+
+| Token | Type |
+| :---- | :--- |
+| `GOOGLE_CLOUD_PROJECT_ID`     | `string` |
+| `GOOGLE_CLOUD_PROJECT_NUMBER` | `string` |
+| `GOOGLE_CLOUD_REGION`         | `string` |
+| `GOOGLE_CLOUD_ZONE`           | `string` |
+| `GOOGLE_CLOUD_APP_LOCATION`   | `string` |
+
+### Google Datastore
+
+| Token | Type |
+| :---- | :--- |
+| `GOOGLE_STORAGE_SERVICE_ACCOUNT_NAME` | `string` |
+
+### Google SQL
+
+| Token | Type |
+| :---- | :--- |
+| `GOOGLE_CLOUDSQL_SERVICE_ACCOUNT_NAME` | `string` |
+
+### Google Analytics
+
+| Token | Type |
+| :---- | :--- |
+| `GOOGLE_ANALYTICS_SERVICE_ACCOUNT_NAME` | `string` |
+| `GOOGLE_ANALYTICS_PROPERTY_ID` | `string` |
+
+
+### Google Sheets
+
+| Token | Type |
+| :---- | :--- |
+| `GOOGLE_SHEETS_SERVICE_ACCOUNT_NAME` | `string` |
 
