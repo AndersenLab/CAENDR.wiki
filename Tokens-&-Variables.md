@@ -41,17 +41,17 @@ All environment variables here are directly read & used in the source code itsel
 
 ## Module Configuration
 
-| Variable | Description |
-| :------- | :---------- |
-| `MODULE_{NAME}_CONTAINER_NAME`    | The name of the Docker container to look for to access this module. |
-| `MODULE_{NAME}_CONTAINER_VERSION` | The version tag to look for on the Docker container. |
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_{NAME}_CONTAINER_NAME`    | The name of the Docker container to look for to access this module. | `string` |
+| `MODULE_{NAME}_CONTAINER_VERSION` | The version tag to look for on the Docker container. | `string` |
 
 Note that the Image Thumbnail Generator module uses a slightly different format:
 
-| Variable | Description |
-| :------- | :---------- |
-| `MODULE_IMG_THUMB_GEN_SOURCE_PATH` | The path in GCP where images are held. |
-| `MODULE_IMG_THUMB_GEN_VERSION`     | The version tag to look for on the Docker container. (Same as above) |
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_IMG_THUMB_GEN_SOURCE_PATH` | The path in GCP where images are held. | `string` |
+| `MODULE_IMG_THUMB_GEN_VERSION`     | The version tag to look for on the Docker container. (Same as above) | `string` |
 
 ## Containerized Tool Configuration
 
@@ -67,20 +67,20 @@ See (GCloud docs)
 
 See (buckets page?)
 
-| Variable | Description |
-| :------- | :---------- |
-| `MODULE_SITE_BUCKET_PHOTOS_NAME`   | The "photos" bucket name.  |
-| `MODULE_SITE_BUCKET_ASSETS_NAME`   | The "assets" bucket name.  |
-| `MODULE_SITE_BUCKET_PRIVATE_NAME`  | The "private" bucket name. |
-| `MODULE_SITE_BUCKET_PUBLIC_NAME`   | The "public" bucket name.  |
-| `MODULE_DB_OPERATIONS_BUCKET_NAME` | The "db" bucket name. |
-| `MODULE_SITE_BUCKET_DATASET_RELEASE_NAME` | ... |
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_SITE_BUCKET_PHOTOS_NAME`   | The "photos" bucket name.  | `string` |
+| `MODULE_SITE_BUCKET_ASSETS_NAME`   | The "assets" bucket name.  | `string` |
+| `MODULE_SITE_BUCKET_PRIVATE_NAME`  | The "private" bucket name. | `string` |
+| `MODULE_SITE_BUCKET_PUBLIC_NAME`   | The "public" bucket name.  | `string` |
+| `MODULE_DB_OPERATIONS_BUCKET_NAME` | The "db" bucket name. | `string` |
+| `MODULE_SITE_BUCKET_DATASET_RELEASE_NAME` | ... | `string` |
 
 Override:
 
-| Variable | Description |
-| :------- | :---------- |
-| `MODULE_SITE_BUCKET_PUBLIC_NAME_OVERRIDE` | ... |
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `MODULE_SITE_BUCKET_PUBLIC_NAME_OVERRIDE` | ... | `string` |
 
 
 
@@ -90,50 +90,50 @@ All(?) filepaths and filenames are handled as "tokenized strings", i.e. strings 
 
 ### BAM/BAI Files
 
-| Variable | Description | File Type |
-| :------- | :---------- | :-------- |
-| `BAM_BAI_PREFIX` | The location of the BAM and BAI files within the private bucket. | - |
-| `BAM_BAI_DOWNLOAD_SCRIPT_NAME` | The filename to download the "download BAM/BAI files" script with; that is, the filename that the user will see when they generate this file & download it. | Bash (`.sh`) |
+| Variable | Description | File Type | Type |
+| :------- | :---------- | :-------- | :--- |
+| `BAM_BAI_PREFIX` | The location of the BAM and BAI files within the private bucket. | - | `string` (tokenized) |
+| `BAM_BAI_DOWNLOAD_SCRIPT_NAME` | The filename to download the "download BAM/BAI files" script with; that is, the filename that the user will see when they generate this file & download it. | Bash (`.sh`) | `string` (tokenized) |
 
 
 ### FASTA Files
 
 | Variable | Description | Variable Type |
 | :------- | :---------- | :-------- |
-| `FASTA_FILENAME_TEMPLATE` | Name of the FASTA file for a given species & release, NOT including the file extension. This is because the full file and the index file share the same name. | string (tokenized) |
-| `FASTA_EXTENSION_FILE`    | The filename extension for the full FASTA file. Typically `.fa`. | string |
-| `FASTA_EXTENSION_INDEX`   | The filename extension for the FASTA index file. Typically `.fa.fai`. Note - NOT appended to the plain file extension, so they can be different. | string |
+| `FASTA_FILENAME_TEMPLATE` | Name of the FASTA file for a given species & release, NOT including the file extension. This is because the full file and the index file share the same name. | `string` (tokenized) |
+| `FASTA_EXTENSION_FILE`    | The filename extension for the full FASTA file. Typically `.fa`. | `string` |
+| `FASTA_EXTENSION_INDEX`   | The filename extension for the FASTA index file. Typically `.fa.fai`. Note - NOT appended to the plain file extension, so they can be different. | `string` |
 
 
 ### SQL Table Source Files
 
-Files used primarily to build the SQL database tables.
+Files used primarily to build the SQL database tables.  These are all read as tokenized strings, in case the filenames need to change for species / release / etc, but as of March 2025, only the SVA_CSVGZ file actually uses any tokens.
 
-| Variable | Description | File Type |
-| :------- | :---------- | :-------- |
-| `GENE_GFF_FILENAME`  | Name of the file used to build the "Wormbase Gene Summary" table. Name only - path is set elsewhere. | Zipped GFF (`.gff3.gz`) |
-| `GENE_GTF_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped GTF (`.gtf.gz`)  |
-| `GENE_IDS_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped Text (`.txt.gz`) |
-| `SVA_CSVGZ_FILENAME` | Name of the file used to build the "Strain Variant Annotation" table. Name only - path is set elsewhere. | Zipped CSV (`.csv.gz`)  |
+| Variable | Description | File Type | Type |
+| :------- | :---------- | :-------- | :--- |
+| `GENE_GFF_FILENAME`  | Name of the file used to build the "Wormbase Gene Summary" table. Name only - path is set elsewhere. | Zipped GFF (`.gff3.gz`) | `string` (tokenized) |
+| `GENE_GTF_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped GTF (`.gtf.gz`)  | `string` (tokenized) |
+| `GENE_IDS_FILENAME`  | Name of one file used to build the "Wormbase Gene" table. Name only - path is set elsewhere. | Zipped Text (`.txt.gz`) | `string` (tokenized) |
+| `SVA_CSVGZ_FILENAME` | Name of the file used to build the "Strain Variant Annotation" table. Name only - path is set elsewhere. | Zipped CSV (`.csv.gz`)  | `string` (tokenized) |
 
 ### Miscellaneous Files
 
 Other files used to populate the site.
 
-| Variable | Description | File Type |
-| :------- | :---------- | :-------- |
-| `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown (`.md`) |
+| Variable | Description | File Type | Type |
+| :------- | :---------- | :-------- | :--- |
+| `EULA_FILE_NAME` | The file containing the site's End-User License Agreement. | Markdown (`.md`) | `string` |
 
 
 ## Misc
 
 | Variable | Description | Type |
 | :------- | :---------- | :--- |
-| `MODULE_SITE_PASSWORD_PROTECTED`                | Whether to request a password to access the site at all. Relevant for QA site. | boolean |
-| `MODULE_SITE_CART_COOKIE_NAME`                  | Name for the cookie to use to store the user's cart, if they are requesting strains. | string |
-| `MODULE_SITE_CART_COOKIE_AGE_SECONDS`           | Timeout until the cart cookie expires, in seconds. | int |
-| `MODULE_SITE_PASSWORD_RESET_EXPIRATION_SECONDS` | Timeout until a "password reset" link expires, in seconds. | int |
-| `USER_OWNED_ENTITY_CACHE_AGE_SECONDS`           | Timeout for the local cache of User entities, specifically when loading entities that are owned by users. Makes big queries where many objects have the same users much more efficient (e.g. pulling up all of a user's generated reports). | int |
+| `MODULE_SITE_PASSWORD_PROTECTED`                | Whether to request a password to access the site at all. Relevant for QA site. | `boolean` |
+| `MODULE_SITE_CART_COOKIE_NAME`                  | Name for the cookie to use to store the user's cart, if they are requesting strains. | `string` |
+| `MODULE_SITE_CART_COOKIE_AGE_SECONDS`           | Timeout until the cart cookie expires, in seconds. | `int` |
+| `MODULE_SITE_PASSWORD_RESET_EXPIRATION_SECONDS` | Timeout until a "password reset" link expires, in seconds. | `int` |
+| `USER_OWNED_ENTITY_CACHE_AGE_SECONDS`           | Timeout for the local cache of User entities, specifically when loading entities that are owned by users. Makes big queries where many objects have the same users much more efficient (e.g. pulling up all of a user's generated reports). | `int` |
 
 
 
