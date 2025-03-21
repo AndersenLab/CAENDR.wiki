@@ -64,7 +64,7 @@ Note that the Image Thumbnail Generator module uses a slightly different format:
 
 ## Containerized Tool Configuration
 
-See (tools section)
+See the [tools section](#containerized-tool-variables) below.
 
 <br/>
 
@@ -80,6 +80,7 @@ See (buckets page?)
 | `MODULE_SITE_BUCKET_PUBLIC_NAME`   | The "public" bucket name.  | `string` |
 | `MODULE_DB_OPERATIONS_BUCKET_NAME` | The "db" bucket name. | `string` |
 | `MODULE_SITE_BUCKET_DATASET_RELEASE_NAME` | ... | `string` |
+| `ETL_LOGS_BUCKET_NAME` | The "logs" bucket where database operation logs are uploaded. Might be obsolete? | `string` |
 
 Override:
 
@@ -167,7 +168,56 @@ Other files used to populate the site.
 
 # Containerized Tool Variables
 
-...
+## General Tool Variables
+
+These are variables that (mostly) exist for all three tools. The actual situation is a bit more complicated (because it always is), but as a rule of thumb, these are useful for all the tools.
+
+As a quick refresher, the tools are:
+| Short Name | Display Name (on CaeNDR site) | Tool Name code |
+| ---------- | ----------------------------- | :------------- |
+| Nemascan                   | Genetic Mapping         | `NEMASCAN` (sometimes `NEMASCAN_NXF`) |
+| Heritability               | Heritability Calculator | `HERITABILITY` |
+| Indel Primer, Indel Finder | Pairwise Indel Finder   | `INDEL PRIMER` |
+
+
+| Variable | Description | Type | Notes |
+| :------- | :---------- | :--- | :---- |
+| `{TOOL_CODE}_CONTAINER_NAME`  | The name of the Docker Container for the relevant tool. | `string` | For historical reasons, the Nemascan variable is actually prefixed with `NEMASCAN_NXF`, instead of just `NEMASCAN`. |
+| `{TOOL_CODE}_TASK_QUEUE_NAME` | The name of the GCP Cloud Task queue that handles job submissions for this tool. | `string` | |
+| `{TOOL_CODE}_EXAMPLE_FILE`    | The filepath / filename of the example data file for this tool, made available on the CaeNDR site as a sample / template for users to check against before uploading their data. Species-specific. | `string` (tokenized) | Not necessary for Indel Finder. |
+
+
+## Nemascan
+
+Variables specific to the Nemascan ("Genetic Mapping") tool.
+
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `NEMASCAN_SOURCE_GITHUB_ORG`  | The GitHub organization to pull the Nemascan code from. Used when pushing new versions of the image, in the `nemascan-proxy` module. | `string` |
+| `NEMASCAN_SOURCE_GITHUB_REPO` | The GitHub repository in the above organization to pull the Nemascan code from. Used when pushing new versions of the image, in the `nemascan-proxy` module. | `string` |
+
+The tag to publish with is pulled from the command line.
+
+
+## Heritability
+
+Variables specific to the Heritability Calculator tool.
+
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `HERITABILITY_CONTAINER_VERSION` | The Docker image version tag to use when pushing new versions of the Heritability tool.  Used in the `heritability_proxy` module. | `string` |
+
+
+## Pairwise Indel Finder
+
+Variables specific to the Pairwise Indel Finder (or "Indel Primer") tool.
+
+| Variable | Description | Type |
+| :------- | :---------- | :--- |
+| `INDEL_PRIMER_TOOL_PATH` | The GCP path to pull Indel Finder static data files from (BED, VCF, index files, etc). Located in the private bucket. | `string` |
+| `INDEL_PRIMER_SOURCE_FILENAME` | The naming schema for the BED and VCF files. Omits the file extension, since there are multiple files if different types using this same name. | `string` (tokenized) |
+
+
 
 <br/>
 
