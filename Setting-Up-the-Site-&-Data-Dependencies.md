@@ -63,14 +63,7 @@ Nemascan requires species data to be manually uploaded to cloud storage to make 
 
 ## SQL Database Source Files
 
-These steps describe how to add data to the strain sheet, load it into the site database, then load the strain data, wormbase gene information, and strain variant annotation data into the site's SQL database:
 
-- `Admin -> Strain Sheet`: The google sheet linked here must be populated with the strain data that you want to load into the site's internal database.
-- `Admin -> ETL Operations`: click 'New Operation' then 'Rebuild strain table from Google Sheet'. (No other fields are required)
-- `Admin -> ETL Operations`: click 'New Operation' then 'Rebuild wormbase gene table from external sources' (Wormbase Version number required)
-- `Admin -> ETL Operations`: click 'New Operation' then 'Rebuild Strain Annotated Variant table from .csv.gz file' (Strain Variant Annotation Version number required). This operation expects the .csv.gz source file to already exist in the Cloud Bucket location described below.
-
-<br/>
 
 ### Strain Variant Annotation
 
@@ -87,10 +80,11 @@ The strain variant annotation data is built from a CSV file.  This file should b
 ## Dataset Release Files
 
 To add a Dataset Release to the site through the Admin panel, you will first have to upload the release files to:
+```
+{ MODULE_SITE_BUCKET_PUBLIC_NAME }/dataset_release/{ SPECIES }/{ RELEASE }
+```
 
-`${MODULE_SITE_BUCKET_PUBLIC_NAME}/dataset_release/c_elegans/${RELEASE_VERSION}`
-
-using the file and directory structure described in the [AndersenLab dry guide](https://andersenlab.org/dry-guide/2021-12-01/cendr/)
+The uploaded `{RELEASE}` folder should use the file and directory structure described in the [AndersenLab dry guide](https://andersenlab.org/dry-guide/2021-12-01/cendr/).
 
 <br/>
 
@@ -151,6 +145,8 @@ To gain admin access to the site, you must first create a new user, then bump th
 3.  Query by the kind `user` and locate the entity you just created. NOTE: Make sure you've got the right user!
 4.  Manually edit this `user` entity to promote your new account to the admin role.  This can be accomplished by adding `"admin"` to the `roles` field list.
 
+<br/>
+
 
 ## Load Containers
 
@@ -161,8 +157,41 @@ Before the containerized tools (Nemascan, Heritability, Indel Primer) can be use
 3.  Under the "Tool & Database Administration" section, navigate to "Manage Tool Containers".  (This might also be titled "Tool Container Versions", or even just "Tool Versions".)
 4.  The container versions will be imported automatically on page load.  Double-check the table values to confirm the tool sources, versions, etc.
 
+<br />
+
+
+## Build SQL Tables
+
+This section describes how to (re)build the different tables in the site's SQL database.
+
+The following table lists the SQL table rebuild operations, with links to the data files required by each:
+
+| Database Operation | Tables | Required Files |
+| :--- | :--- | :--- |
+| "Rebuild strain table from google sheet" | `strains` | [link]() |
+| "Rebuild wormbase gene table from external sources" | `wormbase_gene` & `wormbase_gene_summary` | [link]() |
+| "Rebuild Strain Annotated Variant table from .csv.gz file" | `strain_annotated_variant` | [link]() |
+| "Rebuild all Phenotype trait tables from database" | `phenotype_database`, `phenotype_metadata` | [link]() |
+| "Rebuild All Tables" | all tables listed above | [link]() |
+
+
+To build (or rebuild) a site SQL table, perform the following steps:
+
+1.  Ensure that all require data files / sources exist for the table & species you want to rebuild.  Consult the table above for details.
+2.  Log in to the site as an admin user.  If you don't have an admin account, perform the steps [above](#create-a-new-user).
+3.  Navigate to the Admin portal. This can be accessed through the profile button in the top right-hand corner, or by navigating directly to the URL `/admin`.
+4.  Under the "Tool & Database Administration" section, navigate to "Perform Database Operations".
+5.  Click the "New Operation" button (right-hand side above the data table).
+6.  Select the database operation for the SQL table(s) you want to rebuild. Consult the table above for details.
+7.  Select all species you want to rebuild the table for.
+8.  Enter a quick note to identify this operation.
+9.  Click "Start". This will begin the operation, and redirect you to the table of operations.
+10. Monitor the new operation for a moment to ensure it is set to `RUNNING`.  If it enters an error state, you will need to debug before trying again.
+
+You can monitor the operations page for the operation to complete; you should(?) also receive an email notification when the operation completes.
 
 <br/>
+
 
 ***
 
