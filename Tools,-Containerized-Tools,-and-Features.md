@@ -25,6 +25,9 @@ It is also helpful to refer to the "front-end tools" that are NOT "containerized
 | Pairwise Indel Finder           | :white_check_mark: | :white_check_mark: | :white_check_mark: | - |
 | Heritability Calculator         | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Phenotype Database and Analysis | :white_check_mark: | :white_check_mark: | - | - |
+| Guide RNA Selection†            | :white_check_mark: | :white_check_mark: | ? | ? |
+
+† The gRNA Selection tool has not yet been implemented, but this is my best guess at how it will fit in.
 
 
 Types of Tools:
@@ -52,5 +55,6 @@ For historical reasons, a number of tools have multiple names:
 | Pairwise Indel Finder   | `pairwise_indel_finder`      | `indel_primer`, `indel_finder` | I believe this tool is used to find primers, among other things, hence the different names. We use "Finder" on the front-end. |
 | Heritability Calculator | `heritability_calculator`    | `heritability`                 | As part of the site-v2 rework, we expanded this out. |
 | Phenotype Database and Analysis | `phenotype_database` |                                | Newer tool, so no historical names. It's sort of a two-in-one tool (db & analysis), but we typically just use "database" internally. |
+| Guide RNA Selection     | `grna_selection`             | `crispr`                       | Not yet implemented. The WIP name was "CRISPR", so this may appear in old docs / code, but should not be used going forward. |
 
 Going forward, it's best to use the "preferred internal name" for any references in code, but you should also be aware of the historical names in case they pop up.
