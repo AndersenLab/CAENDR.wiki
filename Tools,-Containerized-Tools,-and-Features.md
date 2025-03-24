@@ -18,14 +18,14 @@ It is also helpful to refer to the "front-end tools" that are NOT "containerized
 
 
 | Tool Name | Has Tool Page? | Generates Report? | Is Containerized? | Has Separate GitHub? |
-| --- | --- | --- | --- | --- |
+| --- | :-: | :-: | :-: | :-: |
 | Genome Browser                  | :white_check_mark: | - | - | - |
 | Variant Annotation              | :white_check_mark: | - | - | - |
 | Genetic Mapping                 | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Pairwise Indel Finder           | :white_check_mark: | :white_check_mark: | :white_check_mark: | - |
 | Heritability Calculator         | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 | Phenotype Database and Analysis | :white_check_mark: | :white_check_mark: | - | - |
-| Guide RNA Selection†            | :white_check_mark: | :white_check_mark: | ? | ? |
+| Guide RNA Selection†            | :white_check_mark: | :white_check_mark: | ?? | ?? |
 
 † The gRNA Selection tool has not yet been implemented, but this is my best guess at how it will fit in.
 
