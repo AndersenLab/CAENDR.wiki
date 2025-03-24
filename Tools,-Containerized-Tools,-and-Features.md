@@ -10,11 +10,15 @@ In practice, these definitions go from more broad to more specific; this is a go
 - From an infrastructure standpoint, a "tool" is any functionality of the CaeNDR site that runs containerized code in the background, updating the user once this computation is finished.  These are often called "containerized tools".
 - From a GitHub project standpoint, a "tool" is any runnable feature with a distinct codebase managed by the Andersen Lab.
 
-Most of the time, the only distinctions that really matter conceptually are "front-end tools" vs. "containerized tools":
-- The former each have dedicated CaeNDR pages for access, and are presented as "tools" to front-end users.
-- The latter each have dedicated CaeNDR account pages for a user's past reports, and share lots of Python infrastructure through the use of subclassing.
+Most of the time, the only distinctions that matter conceptually are "browser tools" vs. "report tools":
 
-It is also helpful to refer to the "front-end tools" that are NOT "containerized tools" as "browser tools", since both are meant to let users browse genomic data (and were historically referred to as "browsers").
+| Term | Explanation |
+| ---- | ----------- |
+| Tool | A front-facing feature of the site that lets users browse or operate on data. Presented as a "tool". Superset of "report tools" and "browser tools". |
+| Report Tool  | A site tool that generates a user report.  Each has a dedicated CaeNDR account page for all of a user's past reports, and the all share a lot of Python infrastructure through the use of subclassing. |
+| Browser Tool | A site tool that does NOT generate a user report. Each allows CaeNDR users to view & download sections of (filtered) genomic data, typically pulled from a SQL table; these were historically referred to as "browsers" within the codebase. These do NOT run any reports in the background. |
+
+The other distinctions have more to do with quirks of the architecture, special cases in the shared Python classes, etc.
 
 
 | Tool Name | Has Tool Page? | Generates Report? | Is Containerized? | Has Separate GitHub? |
