@@ -44,11 +44,13 @@ Types of Tools:
 
 For historical reasons, a number of tools have multiple names:
 
-| User-Facing Name        | Preferred Internal Name | Historical Names |
-| --- | --- | --- |
-| Genome Browser          | `genome_browser`             | `gbrowser`                     |
-| Variant Annotation      | `variant_annotation`         | `vbrowser`                     |
-| Genetic Mapping         | `genetic_mapping`            | `nemascan`, `nemascan_nxf`     |
-| Pairwise Indel Finder   | `pairwise_indel_finder`      | `indel_primer`, `indel_finder` |
-| Heritability Calculator | `heritability_calculator`    | `heritability`                 |
-| Phenotype Database and Analysis | `phenotype_database` |                                |
+| User-Facing Name        | Preferred Internal Name | Historical Names | Notes |
+| --- | --- | --- | --- |
+| Genome Browser          | `genome_browser`             | `gbrowser`                     | As part of the site v2 rework, we expanded this out. |
+| Variant Annotation      | `variant_annotation`         | `vbrowser`                     | Debatably this is still a "browser" tool, but we expanded it out as well. |
+| Genetic Mapping         | `genetic_mapping`            | `nemascan`, `nemascan_nxf`     | The repo owned by Andersen Lab is called "NemaScan", and I believe the `nxf` suffix refers to NextFlow. (Also it gave it the same number of characters as indel primer & heritability - may or may not have been intentional.) |
+| Pairwise Indel Finder   | `pairwise_indel_finder`      | `indel_primer`, `indel_finder` | I believe this tool is used to find primers, among other things, hence the different names. We use "Finder" on the front-end. |
+| Heritability Calculator | `heritability_calculator`    | `heritability`                 | As part of the site-v2 rework, we expanded this out. |
+| Phenotype Database and Analysis | `phenotype_database` |                                | Newer tool, so no historical names. It's sort of a two-in-one tool (db & analysis), but we typically just use "database" internally. |
+
+Going forward, it's best to use the "preferred internal name" for any references in code, but you should also be aware of the historical names in case they pop up.
