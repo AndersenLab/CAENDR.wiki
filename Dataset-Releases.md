@@ -25,7 +25,7 @@ This section describes the data available through the individual release pages.
 
 ## Release Notes
 
-The "Release Notes" section is rendered from the Markdown file `release_notes`, and the "Release Summary" section is rendered from the Markdown file `summary`.
+The "Release Notes" section is rendered from the Markdown file `release_notes`, and the "Release Summary" section is rendered from the Markdown file `summary`.  For the locations of these files, see the section [Report Files](#report-files) below.
 
 NOTE: In the Release Summary, the "Genome" value should correspond with the `GENOME` token for this release.  For more information on tokens, please see the page [Tokens & Variables](Tokens-&-Variables).
 
@@ -34,9 +34,9 @@ NOTE: In the Release Summary, the "Genome" value should correspond with the `GEN
 
 ## Data Files (Release Version 2)
 
-All files are held in the Dataset Release bucket, under the specified release folder.  For more information, see the `V2` instance of the `ReportType` class in the [dataset release file](../src/pkg/caendr/caendr/models/datastore/dataset_release.py).
+All files are held in the Dataset Release bucket, under the specified release folder.  For more information, see the `V2` instance of the `ReportType` class in the [dataset release file (code link)](../src/pkg/caendr/caendr/models/datastore/dataset_release.py).
 
-### Reports
+### Report Files
 
 | File Name | Filepath |
 | :-------- | :------- |
@@ -51,32 +51,32 @@ All files are held in the Dataset Release bucket, under the specified release fo
 
 | File Name | Filepath |
 | :-------- | :------- |
-| `divergent_regions_strain_bed_gz`   | `browser_tracks/{ RELEASE }_{ SPECIES }_divergent_regions_strain.bed.gz` |
-| `divergent_regions_strain_bed`      | `browser_tracks/{ RELEASE }_{ SPECIES }_divergent_regions_strain.bed` |
+| `divergent_regions_strain_bed_gz`   | `browser_tracks/{RELEASE}_{SPECIES}_divergent_regions_strain.bed.gz` |
+| `divergent_regions_strain_bed`      | `browser_tracks/{RELEASE}_{SPECIES}_divergent_regions_strain.bed` |
 
 ### Filters
 
 | File Name | Filepath |
 | :-------- | :------- |
-| `soft_filter_vcf_gz`                | `variation/WI.{ RELEASE }.soft-filter.vcf.gz` |
-| `soft_filter_vcf_gz_tbi`            | `variation/WI.{ RELEASE }.soft-filter.vcf.gz.tbi` |
-| `soft_filter_isotype_vcf_gz`        | `variation/WI.{ RELEASE }.soft-filter.isotype.vcf.gz` |
-| `soft_filter_isotype_vcf_gz_tbi`    | `variation/WI.{ RELEASE }.soft-filter.isotype.vcf.gz.tbi` |
-| `hard_filter_vcf_gz`                | `variation/WI.{ RELEASE }.hard-filter.vcf.gz` |
-| `hard_filter_vcf_gz_tbi`            | `variation/WI.{ RELEASE }.hard-filter.vcf.gz.tbi` |
-| `hard_filter_isotype_vcf_gz`        | `variation/WI.{ RELEASE }.hard-filter.isotype.vcf.gz` |
-| `hard_filter_isotype_vcf_gz_tbi`    | `variation/WI.{ RELEASE }.hard-filter.isotype.vcf.gz.tbi` |
-| `impute_isotype_vcf_gz`             | `variation/WI.{ RELEASE }.impute.isotype.vcf.gz` |
-| `impute_isotype_vcf_gz_tbi`         | `variation/WI.{ RELEASE }.impute.isotype.vcf.gz.tbi` |
+| `soft_filter_vcf_gz`                | `variation/WI.{RELEASE}.soft-filter.vcf.gz` |
+| `soft_filter_vcf_gz_tbi`            | `variation/WI.{RELEASE}.soft-filter.vcf.gz.tbi` |
+| `soft_filter_isotype_vcf_gz`        | `variation/WI.{RELEASE}.soft-filter.isotype.vcf.gz` |
+| `soft_filter_isotype_vcf_gz_tbi`    | `variation/WI.{RELEASE}.soft-filter.isotype.vcf.gz.tbi` |
+| `hard_filter_vcf_gz`                | `variation/WI.{RELEASE}.hard-filter.vcf.gz` |
+| `hard_filter_vcf_gz_tbi`            | `variation/WI.{RELEASE}.hard-filter.vcf.gz.tbi` |
+| `hard_filter_isotype_vcf_gz`        | `variation/WI.{RELEASE}.hard-filter.isotype.vcf.gz` |
+| `hard_filter_isotype_vcf_gz_tbi`    | `variation/WI.{RELEASE}.hard-filter.isotype.vcf.gz.tbi` |
+| `impute_isotype_vcf_gz`             | `variation/WI.{RELEASE}.impute.isotype.vcf.gz` |
+| `impute_isotype_vcf_gz_tbi`         | `variation/WI.{RELEASE}.impute.isotype.vcf.gz.tbi` |
 
 ### Filter Trees
 
 | File Name | Filepath |
 | :-------- | :------- |
-| `hard_filter_min4_tree`             | `tree/WI.{ RELEASE }.hard-filter.min4.tree` |
-| `hard_filter_min4_tree_pdf`         | `tree/WI.{ RELEASE }.hard-filter.min4.tree.pdf` |
-| `hard_filter_isotype_min4_tree`     | `tree/WI.{ RELEASE }.hard-filter.isotype.min4.tree` |
-| `hard_filter_isotype_min4_tree_pdf` | `tree/WI.{ RELEASE }.hard-filter.isotype.min4.tree.pdf` |
+| `hard_filter_min4_tree`             | `tree/WI.{RELEASE}.hard-filter.min4.tree` |
+| `hard_filter_min4_tree_pdf`         | `tree/WI.{RELEASE}.hard-filter.min4.tree.pdf` |
+| `hard_filter_isotype_min4_tree`     | `tree/WI.{RELEASE}.hard-filter.isotype.min4.tree` |
+| `hard_filter_isotype_min4_tree_pdf` | `tree/WI.{RELEASE}.hard-filter.isotype.min4.tree.pdf` |
 
 ### Haplotypes
 
@@ -91,7 +91,7 @@ All files are held in the Dataset Release bucket, under the specified release fo
 
 | File Name | Filepath |
 | :-------- | :------- |
-| `transposon_calls`                 | `{ RELEASE }_{ SPECIES }_transposon_calls.bed` |
+| `transposon_calls`                 | `{RELEASE}_{SPECIES}_transposon_calls.bed` |
 
 
 
