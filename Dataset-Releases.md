@@ -215,8 +215,10 @@ A few of the site features may be pinned to older releases, i.e. they may contin
 
 ## Pairwise Indel Finder Release
 
-The Pairwise Indel Finder tool uses the value `release_pif`.
+The Pairwise Indel Finder tool uses the value `release_pif`.  This is used to determine the BED and VCF files used in the display & operation of the tool, as well as the list of available strains.
 
 ## Strain Variant Annotation Release
 
 The Pairwise Indel Finder tool uses the value `release_sva`.  In older versions of the codebase, this field was called `sva_ver`.
+
+NOTE: I think this is supposed to control which file is used to build the `strain_variant_annotation` SQL table.  Does it?
