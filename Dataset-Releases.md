@@ -177,10 +177,24 @@ NOTE: Not all tasks are automated yet.  To deploy a new release, you will need (
 
 6.  Query by the kind `dataset_release`, and locate the release you just created - you should be able to find it by the fields `version` and/or `created_on`.  Here, you will have to add a few additional fields:
 
-    - `browser_tracks`
-    - `genome`
-    - `species`
+    | Field | Value |
+    | :---- | :---- |
+    | `browser_tracks` | The list of tracks to make available in the Genome Browser tool. Unless this list has changed, you can copy the value from the previous release **OF THE CURRENT SPECIES**. |
+    | `genome` | The `GENOME` release value.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value. |
+    | `species` | The `SPECIES` release value. See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value. |
 
     When you are finished, save the new entity.
 
-7.  Query by the kind `species` ...
+7.  Query by the kind `species`, and locate the entity representing the species for the new release.
+
+8.  Update the species entity's `release_latest` value to the `RELEASE` value of the new release, i.e. the value in the release's `version` field.  If the species entity has a `latest_release` field, update it to the new release value as well.
+
+    - The value `release_latest` is the one that is used across the site.
+    - The value `latest_release` is a legacy value, and can likely be dropped, but I include it here for the sake of completeness.
+
+9.  If applicable, update the species entity's other `release_` fields as well:
+
+    - If the Pairwise Indel Finder tool should switch over to the new release as well, update the `release_pif` value to the new version; otherwise, leave the value as-is.  For more information, see the section [...]().
+    - If the Strain Variant Annotation tool should switch over to the new release as well, update the `release_sva` field (and the legacy `sva_ver` field, if it exists) to the new version; otherwise, leave the value(s) as-is.  For more information, see the section [...]().
+
+10. When you are finished, save the species entity.
