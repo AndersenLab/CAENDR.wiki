@@ -4,6 +4,11 @@ This page describes the workflow for creating a new dataset release for a specif
 
 Dataset releases are species-specific and version-specific.  This page makes frequent use of the tokens `SPECIES` and `RELEASE` for these values.  For more information on token values, please see the page [Tokens & Variables](Tokens-&-Variables).
 
+## Sections
+- [Data Locations](#data-locations): The set of files involved in a single release, as defined in the codebase.
+- [Release Page](#release-page): Notes on what parts of the release page are rendered from what files.
+- [Deploying a New Release](#deploying-a-new-release): Instructions for creating a new dataset release.
+
 <br/>
 
 
@@ -88,7 +93,7 @@ All files are held in the Dataset Release bucket, under the specified release fo
 <br/>
 
 
-# Release Page Rendering
+# Release Page
 
 This section describes how the release data is used to render the release page tabs.
 
