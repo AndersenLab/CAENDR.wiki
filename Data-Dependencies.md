@@ -44,12 +44,17 @@ This section describes the data sources required for each of the SQL database ta
 
 ## Strains
 
-The strains table is built from species-specific Google Sheet documents.  The document IDs are specified with the GCP secret values:
+The Google Sheets document IDs are specified with a set of GCP secret values, one for each species:
 ```
 ANDERSEN_LAB_STRAIN_SHEET_{ SPECIES }
 ```
 
-For more information on linking to these Google Sheets, see the section [Lab Strain Data](#lab-strain-data).  For more information on how this table is used and how to (re)build it, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).
+This is the part of the URL that identifies the document, e.g. the URL will be something like:
+```
+https://docs.google.com/spreadsheets/d/{ SHEET_ID }
+```
+
+For more information on linking to these Google Sheets, see the section [Lab Strain Data](#lab-strain-data).  For more information on how this table is used and how to (re)build it, please consult the page [Managing the SQL Database](Managing-the-SQL-Database).  For more information on managing strains & isotypes across the site, please consult the page [Strains & Isotypes](Strains-&-Isotypes).
 
 <br/>
 
