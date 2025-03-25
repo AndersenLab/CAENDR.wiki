@@ -234,9 +234,15 @@ The datastore access is required to manually fill out a few fields & make some u
 
 A few of the site features may be pinned to older releases, i.e. they may continue to use data from a previous release until that data is ready for the most recent release.
 
+<br/>
+
+
 ## Pairwise Indel Finder Release
 
 The Pairwise Indel Finder tool uses the value `release_pif`.  This is used to determine the BED and VCF files used in the display & operation of the tool, as well as the list of available strains.
+
+<br/>
+
 
 ## Strain Variant Annotation Release
 
