@@ -106,7 +106,7 @@ To add a Dataset Release to the site through the Admin panel, you will first hav
 { MODULE_SITE_BUCKET_PUBLIC_NAME }/dataset_release/{ SPECIES }/{ RELEASE }
 ```
 
-Originally, the uploaded `{RELEASE}` folder was required to use the file and directory structure described in the [AndersenLab dry guide](https://andersenlab.org/dry-guide/2021-12-01/cendr/).  I believe this is still the case, but the most up-to-date version of the structure is in the code itself: please consult the `ReportType` object `V2` in the [Dataset Release model file](../blob/development/src/pkg/caendr/caendr/models/datastore/dataset_release.py).
+Originally, the uploaded `{RELEASE}` folder was required to use the file and directory structure described in the [AndersenLab dry guide](https://andersenlab.org/dry-guide/2021-12-01/cendr/).  I believe this is still the case, but the most up-to-date version of the structure is in the code itself.  For more information, please consult the section [Data Locations](Dataset-Releases#data-locations) on the page [Dataset Releases](Dataset-Releases), and/or the `ReportType` object `V2` in the [Dataset Release model file](../blob/development/src/pkg/caendr/caendr/models/datastore/dataset_release.py).
 
 <br/>
 
