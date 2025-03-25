@@ -8,6 +8,7 @@ This page outlines all the internal & external data dependencies for the CaeNDR 
 | SQL Database Source Files | Large data files used to build the SQL tables, which in turn allow much more efficient querying of the data. | `DB` | [link](#sql-database-source-files) |
 | Dataset Release Files | Species-specific data files included in the periodic CaeNDR dataset releases. | `PUBLIC` | [link](#dataset-release-files) |
 | Strain Photos | Pictures of where specific strains were collected. | `PHOTOS` | [link](#strain-photos) |
+| Profile Photos | Pictures of staff, advisors, etc on various "About Us" pages. | `PUBLIC` | [link](#profile-photos) |
 | BAM/BAI Files | Genome data files used in some tools & available for user download. | `PRIVATE` | [link](#bambai-files) |
 
 <br />
@@ -149,6 +150,20 @@ When a photo is uploaded to this bucket, the `img_thumb_gen` module will automat
 | Picture 2 Thumbnail | `PHOTOS` | `c_elegans/ABC1234_2.thumb.jpg` |
 
 For more information on buckets, see __.
+
+<br/>
+
+
+***
+
+<br/>
+
+
+# Profile Photos
+
+These photos are currently contained in the "public" bucket, under the path `profile/photos`.
+
+To add a new photo, upload an appropriate image file to this folder, and make its name the same as the entity ID for the `profile` it's for.  For more information on adding a new `profile`, see __.
 
 <br/>
 
