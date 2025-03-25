@@ -25,7 +25,7 @@ This section describes the data available through the individual release pages.
 
 ## Release Notes
 
-The "Release Notes" section is rendered from the Markdown file `release_notes`, and the "Release Summary" section is rendered from the Markdown file `summary`.  For the locations of these files, see the section [Report Files](#report-files) below.
+The "Release Notes" section is rendered from the Markdown file `release_notes`, and the "Release Summary" section is rendered from the Markdown file `summary`.  For the locations of these files, see the section [Report Files](#report-files).
 
 NOTE: In the Release Summary, the "Genome" value should correspond with the `GENOME` token for this release.  For more information on tokens, please see the page [Tokens & Variables](Tokens-&-Variables).
 
@@ -100,16 +100,45 @@ All files are held in the Dataset Release bucket, under the specified release fo
 
 ### Methods
 
+Rendered from the `methods` Markdown file.
+For the location of this file, see the section [Report Files](#report-files).
+
 ### Alignment Summary
+
+Rendered from the `alignment_report` Markdown file.
+For the location of this file, see the section [Report Files](#report-files).
 
 ### Variant Summary
 
+Rendered from the `gatk_report` Markdown file.
+For the location of this file, see the section [Report Files](#report-files).
+
 ### Concordance
+
+Rendered from the `concordance_report` Markdown file.
+For the location of this file, see the section [Report Files](#report-files).
 
 ### Haplotypes
 
+Rendered from the `haplotype_png` and `haplotype_pdf` files.
+For the locations of these files, see the section [Haplotypes](#haplotypes).
+
 ### Swept Haplotypes
 
+Rendered from the `sweep_pdf` and `sweep_summary_tsv` files.
+For the locations of these files, see the section [Haplotypes](#haplotypes).
+
 ### Species Tree
+
+Rendered from the `hard_filter_isotype_min4_tree_pdf` file.
+For the location of this file, see the section [Filter Trees](#filter-trees).
+
+<br/>
+
+
+***
+
+<br/>
+
 
 # Deploying a New Release
