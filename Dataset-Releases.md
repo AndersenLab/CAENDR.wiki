@@ -221,4 +221,4 @@ The Pairwise Indel Finder tool uses the value `release_pif`.  This is used to de
 
 The Pairwise Indel Finder tool uses the value `release_sva`.  In older versions of the codebase, this field was called `sva_ver`.
 
-NOTE: I think this is supposed to control which file is used to build the `strain_variant_annotation` SQL table.  Does it?
+This may be used to determine which `SVA_CSVGZ` file to use when building the `strain_variant_annotation` SQL table, by using the token `SVA` in the filename template.  For more on this variable, see the [Strain Variant Annotation](Data-Dependencies#strain-variant-annotation) section of the [Data Dependencies](Data-Dependencies) page.
