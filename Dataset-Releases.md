@@ -8,6 +8,7 @@ Dataset releases are species-specific and version-specific.  This page makes fre
 - [Data Locations](#data-locations): The set of files involved in a single release, as defined in the codebase.
 - [Release Page](#release-page): Notes on what parts of the release page are rendered from what files.
 - [Deploying a New Release](#deploying-a-new-release): Instructions for creating a new dataset release.
+- [Pinned Releases](#pinned-releases): Notes on what site features may remain pinned to an older release's data files.
 
 <br/>
 
@@ -194,7 +195,28 @@ NOTE: Not all tasks are automated yet.  To deploy a new release, you will need (
 
 9.  If applicable, update the species entity's other `release_` fields as well:
 
-    - If the Pairwise Indel Finder tool should switch over to the new release as well, update the `release_pif` value to the new version; otherwise, leave the value as-is.  For more information, see the section [...]().
-    - If the Strain Variant Annotation tool should switch over to the new release as well, update the `release_sva` field (and the legacy `sva_ver` field, if it exists) to the new version; otherwise, leave the value(s) as-is.  For more information, see the section [...]().
+    - If the Pairwise Indel Finder tool should switch over to the new release as well, update the `release_pif` value to the new version; otherwise, leave the value as-is.  For more information, see the section [Pairwise Indel Finder Release](#pairwise-indel-finder-release).
+    - If the Strain Variant Annotation tool should switch over to the new release as well, update the `release_sva` field (and the legacy `sva_ver` field, if it exists) to the new version; otherwise, leave the value(s) as-is.  For more information, see the section [Strain Variant Annotation Release](#strain-variant-annotation-release).
 
 10. When you are finished, save the species entity.
+
+
+<br/>
+
+
+***
+
+<br/>
+
+
+# Pinned Releases
+
+A few of the site features may be pinned to older releases, i.e. they may continue to use data from a previous release until that data is ready for the most recent release.
+
+## Pairwise Indel Finder Release
+
+The Pairwise Indel Finder tool uses the value `release_pif`.
+
+## Strain Variant Annotation Release
+
+The Pairwise Indel Finder tool uses the value `release_sva`.  In older versions of the codebase, this field was called `sva_ver`.
