@@ -157,7 +157,26 @@ For the location of this file, see the section [Filter Trees](#filter-trees).
 
 # Deploying a New Release
 
-NOTE: Not all tasks are automated yet.  To deploy a new release, you will need (a) admin access to the CaeNDR site and (b) access to the datastore back-end.
+This section describes how to create and publish a new dataset release.
+
+**NOTE:** As of March 2025, not all tasks are automated yet!  Parts of this flow changed during the site-v2 development cycle, and a few steps must be performed manually.  Further development might change this.
+
+<br/>
+
+
+## Pre-Requisites
+
+To deploy a new release, you will need:
+
+-  Admin access to the CaeNDR site
+-  Access to the datastore back-end (GCP)
+
+The datastore access is required to manually fill out a few fields & make some updates that have not yet been integrated into the automated new release flow.
+
+<br/>
+
+
+## Instructions
 
 1.  Upload all relevant files to the new release bucket.  For more information on required files, see the section [Data Locations](#data-locations) and/or consult the spreadsheet of required data.
 
@@ -167,10 +186,12 @@ NOTE: Not all tasks are automated yet.  To deploy a new release, you will need (
 
 4.  Click "Create Release", and fill out the form:
 
-    - For "Dataset Release Version", enter the `RELEASE` value for this new release.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value.
-    - For "Wormbase Version", enter the `GENOME` value for this new release.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value.
-    - For "Report Type", select `V2` (or otherwise the most recent version).
-    - If you wish to keep the release hidden from public users, you may select "Disabled" or "Hidden".
+    | Field | Value |
+    | :---- | :---- |
+    | Dataset Release Version | The `RELEASE` value for this new release.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value. **NOTE: Remember this value for later steps!** |
+    | Wormbase Version | The `GENOME` value for this new release.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value. |
+    | Report Type | Select `V2` (or otherwise the most recent version). |
+    | Disabled; Hidden | If you wish to keep the release hidden from public users, you may select one of these.
 
     When you are finished, click "Save".
 
