@@ -150,3 +150,32 @@ For the location of this file, see the section [Filter Trees](#filter-trees).
 
 
 # Deploying a New Release
+
+NOTE: Not all tasks are automated yet.  To deploy a new release, you will need (a) admin access to the CaeNDR site and (b) access to the datastore back-end.
+
+1.  Upload all relevant files to the new release bucket.  For more information on required files, see the section [Data Locations](#data-locations) and/or consult the spreadsheet of required data.
+
+2.  Log in to the site as an admin user and navigate to the Admin portal.
+
+3.  Under the section "Content Updates", select "Update 'Download Data' Releases".  (This may change to a new name.)
+
+4.  Click "Create Release", and fill out the form:
+
+    - For "Dataset Release Version", enter the `RELEASE` value for this new release.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value.
+    - For "Wormbase Version", enter the `GENOME` value for this new release.  See the page [Tokens & Variables](Tokens-&-Variables) for details on the appropriate value.
+    - For "Report Type", select `V2` (or otherwise the most recent version).
+    - If you wish to keep the release hidden from public users, you may select "Disabled" or "Hidden".
+
+    When you are finished, click "Save".
+
+5.  In the GCP datastore back-end, navigate to "Datastore Studio", and select the database for this project.
+
+6.  Query by the kind `dataset_release`, and locate the release you just created - you should be able to find it by the fields `version` and/or `created_on`.  Here, you will have to add a few additional fields:
+
+    - `browser_tracks`
+    - `genome`
+    - `species`
+
+    When you are finished, save the new entity.
+
+7.  Query by the kind `species` ...
