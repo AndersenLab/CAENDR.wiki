@@ -67,8 +67,12 @@ Optionally, one or more photographs may be associated with a strain or isotype. 
 
 A few quick notes on features of the site that are populated from the strains list.
 
-### Isotype Pages
+### Tool Strain Selectors
 
+- The Genome Browser tool pulls its list of strains from the `strains` table.
+- The Pairwise Indel Finder tool does NOT pull its list of strains from the `strains` table; instead, it uses the BED and VCF files provided in the pinned release (`release_pif`).  For more information, see the section [Pairwise Indel Finder Release](Dataset-Releases#pairwise-indel-finder-release) of the page [Dataset Releases](Dataset-Releases).
+
+<br/>
 
 
 ## Troubleshooting
