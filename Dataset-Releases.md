@@ -4,35 +4,22 @@ This page describes the workflow for creating a new dataset release for a specif
 
 Dataset releases are species-specific and version-specific.  This page makes frequent use of the tokens `SPECIES` and `RELEASE` for these values.  For more information on token values, please see the page [Tokens & Variables](Tokens-&-Variables).
 
-
-# Data Locations
-
-## Summary
-
 <br/>
+
 
 ***
 
 <br/>
 
 
-# Release Page Data
+# Data Locations
 
 This section describes the data available through the individual release pages.
 
 <br/>
 
 
-## Release Notes
-
-The "Release Notes" section is rendered from the Markdown file `release_notes`, and the "Release Summary" section is rendered from the Markdown file `summary`.  For the locations of these files, see the section [Report Files](#report-files).
-
-NOTE: In the Release Summary, the "Genome" value should correspond with the `GENOME` token for this release.  For more information on tokens, please see the page [Tokens & Variables](Tokens-&-Variables).
-
-<br/>
-
-
-## Data Files (Release Version 2)
+## Release Version 2
 
 All files are held in the Dataset Release bucket, under the specified release folder.  For more information, see the `V2` instance of the `ReportType` class in the [dataset release file (code link)](../src/pkg/caendr/caendr/models/datastore/dataset_release.py).
 
@@ -94,6 +81,27 @@ All files are held in the Dataset Release bucket, under the specified release fo
 | `transposon_calls`                 | `{RELEASE}_{SPECIES}_transposon_calls.bed` |
 
 
+<br/>
+
+***
+
+<br/>
+
+
+# Release Page Rendering
+
+This section describes how the release data is used to render the release page tabs.
+
+<br/>
+
+
+## Release Notes
+
+The "Release Notes" section is rendered from the Markdown file `release_notes`, and the "Release Summary" section is rendered from the Markdown file `summary`.  For the locations of these files, see the section [Report Files](#report-files).
+
+NOTE: In the Release Summary, the "Genome" value should correspond with the `GENOME` token for this release.  For more information on tokens, please see the page [Tokens & Variables](Tokens-&-Variables).
+
+<br/>
 
 
 ## Other Tabs
