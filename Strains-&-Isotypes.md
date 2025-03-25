@@ -53,12 +53,25 @@ Once the Google Sheets are set up, their data can be published to the site by re
 
 To (re)build the SQL table, follow the instructions in the section [Building SQL Tables](Managing-the-SQL-Database#building-sql-tables) of the page [Managing the SQL Database](Managing-the-SQL-Database).
 
+**NOTE:** As of March 2025, the workflow to build the `strains` table IGNORES any rows that do not have a `release` value - these are treated as "unreleased".  If a strain does not appear in the table after a rebuild, please confirm that it has a valid `release` value.
+
 <br/>
 
 
 ## Strain Pictures
 
 Optionally, one or more photographs may be associated with a strain or isotype.  To upload pictures, see the section [Strain Photos](Data-Dependencies#strain-photos) of the page [Data-Dependencies](Data-Dependencies).
+
+<br/>
+
+
+## Downloading the Strains List
+
+Front-end users may download the strains list from the Dataset Releases page.  This generates a file on-the-fly by dumping the data in the SQL table.
+
+As of March 2025, this is generated on the route `/download/<species_name>/<release_name>/strain-data/<file_ext>`.
+
+**NOTE:** As of March 2025, older dataset release pages do NOT filter out newer strains, i.e. there is no such thing as downloading a "historical" strain list.  I believe the assumption is that end-users may apply this filter themselves on the downloaded dataset.
 
 <br/>
 
@@ -89,6 +102,8 @@ A few quick notes on features of the site that are populated from the strains li
 
 # Submit Strains Workflow
 
+Front-end user strain submission is handled through Google Forms.  The relevant form is linked in the top navbar of the site, and should be under the lab's ownership.  Users are linked out to the Form, so none of this is handled in this codebase.
+
 <br/>
 
 
@@ -97,3 +112,5 @@ A few quick notes on features of the site that are populated from the strains li
 <br/>
 
 # Request Strains Workflow
+
+Front-end users may request strains through the "Request Strains" workflow.  All values in the relevant tables are pulled from the `strains` table.
