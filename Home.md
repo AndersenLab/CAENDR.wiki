@@ -24,7 +24,7 @@ These pages describe the project structure, from the code to the data.
 | Page | Description |
 | :--- | :---------- |
 | [Understanding the Project Structure](Project-Structure) | Listing of (a) the individual code modules making up CaeNDR, with some notes on what each does & how they interact, and (b) the shared CaeNDR code package. |
-| [Tools & Features](#Tools-and-Features) | Descriptions of various CaeNDR features, including the "tools" (a bit of an overloaded term). Includes some historical notes and nomenclature, for reference. |
+| [Tools & Features](Tools-and-Features) | Descriptions of various CaeNDR features, including the "tools" (a bit of an overloaded term). Includes some historical notes and nomenclature, for reference. |
 | [String Tokens](Tokens-&-Variables#tokens) | Listing of variables used in "tokenized" strings across the site - `SPECIES`, `RELEASE`, etc. Description of what these represent, how to use them, and what values are valid. |
 | [Data Dependencies](Data-Dependencies) | Listing of internal & external data sources for the CaeNDR site. |
 
