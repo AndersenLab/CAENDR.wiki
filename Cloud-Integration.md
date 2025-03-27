@@ -31,7 +31,7 @@ All URLs below are project-agnostic.  To properly view the service, you may need
 | [Datastore](#gcp-datastore)                   | Storage for "entities", a type of unstructured data (i.e. doesn't the set of possible fields is unspecified). Generally used to store metadata about files, services, conceptual items, etc. Our code imposes field names / types on these values. | [link](https://console.cloud.google.com/datastore/databases/-default-/entities) |
 | [Cloud Storage](#gcp-cloud-storage)           | Generalized data file ("blob") storage.  The bulk of CaeNDR data lives here, or at least starts its life here. | [link](https://console.cloud.google.com/storage/browser) |
 | [Cloud Tasks](#gcp-cloud-tasks)               | Schedules jobs (read: tool computations) to be run asynchronously. | [link](https://console.cloud.google.com/cloudtasks) |
-| [Pub/Sub](#gcp-pub-sub)                       | Polls jobs to see if they've finished running yet. | [link](https://console.cloud.google.com/cloudpubsub/topic/list) |
+| [Pub/Sub](#gcp-pubsub)                        | Polls jobs to see if they've finished running yet. | [link](https://console.cloud.google.com/cloudpubsub/topic/list) |
 
 <br/>
 
