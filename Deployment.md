@@ -50,7 +50,7 @@ This section describes how to compile your changed code and upload it to GCP, wh
     * The module root folder should now contain a *.env* file
     * The module root folder SHOULD NOT contain a *venv* folder
 
-6.  Push the module to GCR (src/modules/{module_name}):
+6.  Push the module to GCR (`src/modules/{module_name}`):
     ```bash
     make publish
     ```
