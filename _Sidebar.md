@@ -6,7 +6,7 @@ Getting set up? Start here!
 
 Trying to figure out what goes where?
 - [Understanding the Project Structure (Code)](Project-Structure)
-- [Tools & Features](#Tools-and-Features)
+- [Tools & Features](Tools-and-Features)
 - [String Tokens](Tokens-&-Variables#tokens)
 - [Data Dependencies](Data-Dependencies)
 
