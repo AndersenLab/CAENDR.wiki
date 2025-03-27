@@ -4,16 +4,16 @@ Getting set up? Start here!
 - [Running the Project Locally](Running-CaeNDR-Locally)
 - [Setting Up the Site](Setting-Up-the-Site)
 
-Trying to understand the project structure?
-- [Understanding the Project Structure (Code)](Project-Structure)
-- [String Tokens](Tokens-&-Variables#tokens)
-
 Trying to figure out what goes where?
+- [Understanding the Project Structure (Code)](Project-Structure)
+- [Tools & Features](#Tools-and-Features)
+- [String Tokens](Tokens-&-Variables#tokens)
 - [Data Dependencies](Data-Dependencies)
-- [Managing the SQL Database](Managing-the-SQL-Database)
 
 Want to make changes?
-- [Deployment](Deployment)
+- [Deploying New Code](Deployment)
+- [Managing the SQL Database](Managing-the-SQL-Database)
+- [Managing Strains & Isotypes](Strains-&-Isotypes)
 
 Having trouble?
 - Troubleshooting
