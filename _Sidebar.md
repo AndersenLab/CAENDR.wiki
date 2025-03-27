@@ -12,6 +12,7 @@ Trying to figure out what goes where?
 
 Want to make changes?
 - [Deploying New Code](Deployment)
+- [Managing Dataset Releases](Dataset-Releases)
 - [Managing the SQL Database](Managing-the-SQL-Database)
 - [Managing Strains & Isotypes](Strains-&-Isotypes)
 
