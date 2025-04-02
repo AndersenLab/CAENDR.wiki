@@ -11,12 +11,24 @@ NOTE: This project was developed on MacOS, and as such this documentation will f
 
 ## GCP Credentials
 
-Ask in MS teams for the DevOps service-account json file. Create a local folder under your home directory named `~/.gcp` and copy the service account json file to that folder.
-```bash
-mkdir ~/.gcp
-open -a Finder ~/.gcp 
-```
-The last line should open MacOS Finder on the `~/.gcp/` folder. Drop the `.json` service account file there. 
+To authenticate with the Google Cloud services used by this project, you must use a service account credential JSON file.
+
+1.  Obtain the JSON file for the relevant service account and GCP project, if one exists - ask your team about this. If one does not exist yet, you'll need to create a new service account.
+
+    - If you have the content for the JSON file, but not the filename, create a JSON file with a name matching the ID of the GCP project you're working in.  Importantly, this MAY NOT be the same as the project name!  For example, if you are working in a project named `sample-gcp-project` with an ID `sample-gcp-project-12345`, then you should name the JSON credentials file `sample-gcp-project-12345.json`.
+    - NOTE: Some existing credentials files have an additional string of numbers at the end - this is okay!  For example, you might receive a JSON file named `sample-gcp-project-12345-0987654321.json` - don't worry about this.
+
+2.  In your local file browser (Terminal, Finder, etc.), navigate to `~/.gcp` under your home directory.  If this folder does not yet exist, you will need to create it:
+    ```bash
+    # Create the GCP credentials folder
+    mkdir ~/.gcp
+
+    # Optional - open the current location in Finder (MacOS)
+    open -a Finder ~/.gcp 
+    ```
+
+3.  Add / move the service account JSON file to the `.gcp` folder.
+
 
 <br/>
 
