@@ -4,6 +4,10 @@ Getting set up? Start here!
 - [Running the Project Locally](Running-CaeNDR-Locally)
 - [Setting Up the Site](Setting-Up-the-Site)
 
+Looking for tutorials on the software & services we use?
+- [External Resources: Software, Services, Tutorials](External-Resources)
+- [Details about the Cloud Integration](Cloud-Integration)
+
 Trying to figure out what goes where?
 - [Understanding the Project Structure (Code)](Project-Structure)
 - [Tools & Features](Tools-and-Features)
