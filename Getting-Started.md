@@ -4,6 +4,8 @@ This page describes how to install all the required software to run CaeNDR local
 
 NOTE: This project was developed on MacOS, and as such this documentation will focus on Mac.
 
+Note: Once you have set up the project, please consult the page [External Resources](External-Resources) for documentation on the tools & software we use to build the site.
+
 <br/>
 
 
@@ -203,6 +205,13 @@ or
 ```bash
 make help
 ```
+
+<br/>
+
+
+# External Resources
+
+Once you have set up the project, please consult the page [External Resources](External-Resources) for documentation on the tools & software we use to build the site.
 
 <br/>
 
