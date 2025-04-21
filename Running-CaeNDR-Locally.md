@@ -35,7 +35,7 @@ The following two environment variables must be set to run the site locally:
 
 | Variable | Description | Sample Value(s) |
 | --- | --- | --- |
-| `GOOGLE_APPLICATION_CREDENTIALS` | Path to the GCP service account JSON file; see (here). | `~/.gcp/{ NAME_OF_FILE }.json` |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Path to the GCP service account JSON file; see (here). | `~/.gcp/{ NAME_OF_THE_SERVICE_ACCOUNT_FILE }.json` |
 | `ENV` | The GCP environment to run the project relative to. | `development`, `qa`, `main` |
 
 Note: Make sure they're defined in the terminal / thread / etc you're using to run the site.  It's very easy to pop open a new window, switch over to VSCode, etc. and forget that you haven't defined them in the new thread yet. (I say this because I've done it. Many times.)
@@ -46,7 +46,7 @@ Note: Make sure they're defined in the terminal / thread / etc you're using to r
 
 Run the following in your terminal window:
 ```bash
-export GOOGLE_APPLICATION_CREDENTIALS=~/.gcp/NAME_OF_THE_SERVICE_ACCOUNT_FILE.json
+export GOOGLE_APPLICATION_CREDENTIALS=~/.gcp/{ NAME_OF_THE_SERVICE_ACCOUNT_FILE }.json
 export ENV=development
 ```
 
